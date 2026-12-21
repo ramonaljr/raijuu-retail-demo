@@ -4,13 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { ArrowRight, Menu, ShoppingBag, X } from "lucide-react";
-import { KaevaLogo } from "@/components/kaeva-logo";
 import { useSafeReducedMotion } from "@/components/premium/premium-shell";
 
 const NAV_LINKS = [
-  { id: "shop", href: "#shop", label: "SHOP" },
+  { id: "new-arrivals", href: "#new-arrivals", label: "SHOP" },
   { id: "collections", href: "#collections", label: "COLLECTIONS" },
-  { id: "lookbook", href: "#lookbook", label: "LOOKBOOK" },
+  { id: "edit", href: "#edit", label: "NEW ARRIVALS" },
   { id: "story", href: "#story", label: "OUR STORY" },
 ] as const;
 
@@ -22,19 +21,19 @@ interface PremiumNavProps {
 export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
   const reducedMotion = useSafeReducedMotion();
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string>("shop");
+  const [activeId, setActiveId] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 240,
+    stiffness: 220,
     damping: 32,
     restDelta: 0.001,
   });
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 18);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -83,24 +82,24 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
       <header
         className={`sticky top-0 z-40 transition-colors duration-300 ${
           scrolled
-            ? "border-b border-line bg-canvas/92 backdrop-blur-md"
-            : "border-b border-transparent bg-canvas/98"
+            ? "border-b border-line bg-pure/95 backdrop-blur-md"
+            : "border-b border-line/50 bg-pure"
         }`}
       >
-        <div className="mx-auto flex h-[66px] max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
-          {/* Left: Brand wordmark */}
+        <div className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-10">
+          {/* Left: Whisper-quiet serif-tracked KAEVA wordmark */}
           <Link
             href="/"
             aria-label="Kaeva Atelier home"
-            className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rust"
+            className="shrink-0 whitespace-nowrap font-serif text-[21px] font-normal uppercase tracking-[0.28em] text-noir transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cognac sm:text-[23px]"
           >
-            <KaevaLogo tone="dark" />
+            KAEVA
           </Link>
 
-          {/* Center: Uppercase scrollspy links */}
+          {/* Center: Whisper-quiet uppercase links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-8 lg:flex"
+            className="hidden items-center gap-8 lg:flex xl:gap-10"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeId === link.id;
@@ -109,26 +108,26 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
                   key={link.id}
                   href={link.href}
                   onClick={() => setActiveId(link.id)}
-                  className={`relative inline-flex items-center gap-1.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
+                  className={`relative whitespace-nowrap py-2 text-[10.5px] font-medium uppercase tracking-[0.16em] transition-colors ${
                     isActive
                       ? "text-noir"
-                      : "text-muted-ink hover:text-noir"
+                      : "text-noir/65 hover:text-noir"
                   }`}
                 >
+                  {link.label}
                   <span
                     aria-hidden="true"
-                    className={`h-1 w-1 rounded-full bg-rust transition-opacity duration-200 ${
-                      isActive ? "opacity-100" : "opacity-0"
+                    className={`absolute inset-x-0 -bottom-0.5 mx-auto h-[1px] bg-cognac transition-all duration-300 ${
+                      isActive ? "w-full opacity-100" : "w-0 opacity-0"
                     }`}
                   />
-                  {link.label}
                 </a>
               );
             })}
           </nav>
 
-          {/* Right: Interactive Bag Pill + Mobile Menu Toggle */}
-          <div className="flex items-center gap-2">
+          {/* Right: Quiet BAG (n) trigger + Mobile Menu Toggle */}
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onOpenBag}
@@ -136,12 +135,8 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
                 bagCount === 1 ? "item" : "items"
               }`}
               data-testid="open-bag-button"
-              className="group inline-flex items-center gap-2 rounded-full border border-line-strong bg-pure px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-noir shadow-[0_2px_10px_rgba(23,20,17,0.04)] transition-colors hover:border-noir hover:bg-noir hover:text-linen sm:px-4"
+              className="group inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full py-1.5 text-[10.5px] font-medium uppercase tracking-[0.16em] text-noir transition-colors hover:text-cognac focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cognac"
             >
-              <ShoppingBag
-                className="h-3.5 w-3.5 shrink-0 text-rust transition-colors group-hover:text-rust-light"
-                aria-hidden="true"
-              />
               <span>
                 BAG{" "}
                 <span className="tabular-nums" data-testid="bag-count">
@@ -156,14 +151,14 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-strong bg-pure text-noir transition-colors hover:border-noir lg:hidden"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line text-noir transition-colors hover:border-noir lg:hidden"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* 2px Terracotta Scroll Progress Hairline */}
+        {/* Hairline cognac scroll progress rule */}
         <motion.div
           aria-hidden="true"
           style={
@@ -171,7 +166,7 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
               ? { scaleX: 0 }
               : { scaleX: smoothProgress, transformOrigin: "0% 50%" }
           }
-          className="h-[2px] w-full bg-rust"
+          className="h-[1.5px] w-full bg-cognac/85"
         />
       </header>
 
@@ -203,16 +198,18 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
                 duration: reducedMotion ? 0 : 0.3,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative ml-auto flex h-full w-[min(86vw,340px)] flex-col justify-between bg-canvas p-6 shadow-2xl"
+              className="relative ml-auto flex h-full w-[min(86vw,340px)] flex-col justify-between bg-pure p-6 shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-line pb-5">
-                  <KaevaLogo tone="dark" />
+                  <span className="font-serif text-[21px] uppercase tracking-[0.28em] text-noir">
+                    KAEVA
+                  </span>
                   <button
                     type="button"
                     onClick={() => setMobileOpen(false)}
                     aria-label="Close navigation menu"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-pure text-noir"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-canvas text-noir"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -230,9 +227,13 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
                         setActiveId(link.id);
                         setMobileOpen(false);
                       }}
-                      className="flex items-center justify-between rounded-2xl px-3 py-3.5 text-lg font-medium tracking-[-0.02em] text-noir transition-colors hover:bg-sand"
+                      className="flex items-center justify-between rounded-2xl px-3 py-3.5 text-lg font-medium tracking-[-0.02em] text-noir transition-colors hover:bg-canvas"
                     >
-                      <span>{link.label.charAt(0) + link.label.slice(1).toLowerCase()}</span>
+                      <span>
+                        {link.label
+                          .toLowerCase()
+                          .replace(/\b\w/g, (c) => c.toUpperCase())}
+                      </span>
                       <span className="font-mono text-[11px] text-muted-ink">
                         0{idx + 1}
                       </span>
@@ -240,11 +241,11 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
                   ))}
                 </nav>
 
-                <div className="mt-8 border-t border-line pt-6 space-y-2.5">
+                <div className="mt-8 space-y-2.5 border-t border-line pt-6">
                   <Link
                     href="/funnel"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between rounded-full bg-noir px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-linen transition-colors hover:bg-rust"
+                    className="flex items-center justify-between rounded-full bg-noir px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-linen transition-colors hover:bg-cognac"
                   >
                     <span>VIP Styling Concierge</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -266,7 +267,7 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
                   setMobileOpen(false);
                   onOpenBag();
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-rust px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-linen"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-cognac px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-linen"
               >
                 <ShoppingBag className="h-4 w-4" aria-hidden="true" />
                 Open Bag ({bagCount})

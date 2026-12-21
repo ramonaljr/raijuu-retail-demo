@@ -4,27 +4,34 @@
   /* DRAÉVA-Inspired Kaeva Atelier Quiet-Luxury Palette */
   --color-canvas: #f3efe9;
   --color-linen: #f3efe9;
-  --color-sand: #e7e1d7;
-  --color-oatmeal: #e7e1d7;
+  --color-sand: #e8e0d4;
+  --color-oatmeal: #e8e0d4;
+  --color-oatmeal-warm: #e8e0d4;
   --color-sand-deep: #dad2c5;
   --color-pure: #ffffff;
   --color-alabaster: #ffffff;
-  --color-line: #dfd8cc;
+  --color-line: #e4ddd2;
   --color-line-strong: #cbc2b4;
 
-  --color-noir: #171411;
-  --color-noir-elevated: #25201b;
-  --color-noir-card: #1f1b17;
+  --color-noir: #15120f;
+  --color-obsidian: #15120f;
+  --color-noir-elevated: #231e1a;
+  --color-noir-card: #1d1915;
   --color-noir-line: rgba(243, 239, 233, 0.14);
 
-  --color-rust: #b94a22;
-  --color-rust-hover: #9d3c19;
-  --color-rust-light: #d4653d;
-  --color-rust-soft: #f5e6df;
-  --color-rust-glow: rgba(185, 74, 34, 0.14);
+  --color-cognac: #7a2e14;
+  --color-cognac-hover: #63240f;
+  --color-cognac-light: #9c3f1e;
+  --color-cognac-soft: #f5ebe6;
 
-  --color-terracotta: #b94a22;
-  --color-terracotta-hover: #9d3c19;
+  --color-rust: #7a2e14;
+  --color-rust-hover: #63240f;
+  --color-rust-light: #c8643c;
+  --color-rust-soft: #f5ebe6;
+  --color-rust-glow: rgba(122, 46, 20, 0.14);
+
+  --color-terracotta: #7a2e14;
+  --color-terracotta-hover: #63240f;
 
   --color-ink: #171411;
   --color-muted-ink: #635b53;

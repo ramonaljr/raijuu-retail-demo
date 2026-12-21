@@ -16,11 +16,11 @@ import {
 import {
   BRAND,
   PRODUCTS,
+  formatPrice,
   formatUsd,
   type CollectionSlug,
   type GarmentColor,
   type GarmentSize,
-  type LookbookEdit,
   type Product,
 } from "@/lib/kaeva-data";
 import {
@@ -31,7 +31,7 @@ import {
 import { PremiumNav } from "@/components/premium/premium-nav";
 import { HeroAtelier } from "@/components/premium/hero-atelier";
 import { CollectionsShop } from "@/components/premium/collections-shop";
-import { LookbookPan } from "@/components/premium/lookbook-pan";
+import { LessButBetter } from "@/components/premium/less-but-better";
 import { PhilosophyFinale } from "@/components/premium/philosophy-finale";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -113,41 +113,6 @@ export function StorefrontClient() {
     setBagOpen(true);
   };
 
-  const addLookbookEdit = (edit: LookbookEdit) => {
-    setCheckoutDone(false);
-    setCartItems((prev) => {
-      const next = [...prev];
-      for (const productId of edit.productIds) {
-        const product = PRODUCTS.find((p) => p.id === productId);
-        if (!product) continue;
-        const color = product.colors[0];
-        const size: GarmentSize = "M";
-        const key = `${product.id}::${color.name}::${size}`;
-        const existingIdx = next.findIndex((item) => item.key === key);
-        if (existingIdx >= 0) {
-          next[existingIdx] = {
-            ...next[existingIdx],
-            qty: next[existingIdx].qty + 1,
-          };
-        } else {
-          next.push({
-            key,
-            productId: product.id,
-            title: product.title,
-            colorName: color.name,
-            colorHex: color.hex,
-            size,
-            priceUsd: product.priceUsd,
-            image: product.image,
-            qty: 1,
-          });
-        }
-      }
-      return next;
-    });
-    setBagOpen(true);
-  };
-
   const updateQty = (key: string, delta: number) => {
     setCartItems((prev) =>
       prev
@@ -183,6 +148,7 @@ export function StorefrontClient() {
           onQuickView={setQuickViewProduct}
         />
 
+        {/* Sections 1 & 2: Pieces Worth Keeping. + The Latest in KAEVA. */}
         <CollectionsShop
           activeCollection={activeCollection}
           onSelectCollection={setActiveCollection}
@@ -192,20 +158,22 @@ export function StorefrontClient() {
           onCloseQuickView={() => setQuickViewProduct(null)}
         />
 
-        <LookbookPan onAddEdit={addLookbookEdit} />
+        {/* Section 3: Less, But Better. (DRAÉVA cognac interactive edit) */}
+        <LessButBetter />
 
-        <PhilosophyFinale />
+        {/* Sections 4–7: Philosophy Split, Deep Cognac Banner, Standards, Newsletter */}
+        <PhilosophyFinale onSelectCollection={setActiveCollection} />
       </main>
 
       <SiteFooter tone="dark" />
 
-      {/* Slide-Over Shopping Bag Drawer */}
+      {/* Live Slide-Over Shopping Bag Drawer */}
       <AnimatePresence>
         {bagOpen ? (
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Shopping bag"
+            aria-labelledby="bag-drawer-title"
             data-testid="bag-drawer"
             className="fixed inset-0 z-50 flex justify-end"
           >
@@ -234,21 +202,24 @@ export function StorefrontClient() {
               <div className="flex items-center justify-between border-b border-line px-6 py-5">
                 <div className="flex items-center gap-2.5">
                   <ShoppingBag
-                    className="h-4 w-4 text-rust"
+                    className="h-4 w-4 text-cognac"
                     aria-hidden="true"
                   />
-                  <h2 className="text-base font-semibold tracking-[-0.02em] text-noir">
+                  <p
+                    id="bag-drawer-title"
+                    className="text-base font-semibold tracking-[-0.02em] text-noir"
+                  >
                     Your Bag{" "}
                     <span className="font-mono text-xs font-medium text-muted-ink tabular-nums">
                       ({bagCount})
                     </span>
-                  </h2>
+                  </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setBagOpen(false)}
                   aria-label="Close shopping bag"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-pure text-noir transition-colors hover:bg-noir hover:text-linen"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-pure text-noir transition-colors hover:bg-noir hover:text-linen"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -257,11 +228,14 @@ export function StorefrontClient() {
               {/* Free Shipping Progress Bar ($250 threshold) */}
               <div className="border-b border-line bg-pure px-6 py-4">
                 <div className="flex items-center gap-2 text-xs font-medium text-noir">
-                  <Truck className="h-3.5 w-3.5 shrink-0 text-rust" aria-hidden="true" />
+                  <Truck
+                    className="h-3.5 w-3.5 shrink-0 text-cognac"
+                    aria-hidden="true"
+                  />
                   {remainingForFreeShipping === 0 ? (
                     <span>
                       You&apos;ve unlocked{" "}
-                      <span className="text-rust">
+                      <span className="text-cognac">
                         complimentary express shipping
                       </span>
                       .
@@ -284,7 +258,7 @@ export function StorefrontClient() {
                       duration: reducedMotion ? 0 : 0.35,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="h-full rounded-full bg-rust"
+                    className="h-full rounded-full bg-cognac"
                   />
                 </div>
               </div>
@@ -293,10 +267,10 @@ export function StorefrontClient() {
               <div className="flex-1 overflow-y-auto px-6 py-5">
                 {checkoutDone ? (
                   <div className="flex h-full flex-col items-center justify-center py-8 text-center">
-                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-rust-soft text-rust">
+                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-cognac-soft text-cognac">
                       <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                     </span>
-                    <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-rust">
+                    <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cognac">
                       Order Ref · KAEVA-2026-4812
                     </p>
                     <h3 className="mt-2 text-2xl font-medium tracking-[-0.025em] text-noir">
@@ -307,11 +281,11 @@ export function StorefrontClient() {
                       for SMS dispatch updates and VIP repeat-collector drips.
                       No real payment was processed.
                     </p>
-                    <div className="mt-6 flex flex-col gap-2.5 w-full max-w-xs">
+                    <div className="mt-6 flex w-full max-w-xs flex-col gap-2.5">
                       <Link
                         href="/funnel?view=crm"
                         onClick={() => setBagOpen(false)}
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-noir px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-linen transition-colors hover:bg-rust"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-noir px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-linen transition-colors hover:bg-cognac"
                       >
                         Inspect Retail GHL CRM
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -353,7 +327,7 @@ export function StorefrontClient() {
                               {product.title}
                             </p>
                             <p className="mt-0.5 font-mono text-[11px] text-muted-ink tabular-nums">
-                              {formatUsd(product.priceUsd)}
+                              {formatPrice(product.priceUsd)}
                             </p>
                           </div>
                           <button
@@ -361,7 +335,7 @@ export function StorefrontClient() {
                             onClick={() =>
                               addToBag(product, product.colors[0], "M")
                             }
-                            className="rounded-full bg-noir px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-linen transition-colors hover:bg-rust"
+                            className="cursor-pointer rounded-full bg-noir px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-linen transition-colors hover:bg-cognac"
                           >
                             Add
                           </button>
@@ -391,9 +365,12 @@ export function StorefrontClient() {
                                 type="button"
                                 onClick={() => removeItem(item.key)}
                                 aria-label={`Remove ${item.title}`}
-                                className="rounded-full p-1 text-muted-ink transition-colors hover:bg-canvas hover:text-rust"
+                                className="cursor-pointer rounded-full p-1 text-muted-ink transition-colors hover:bg-canvas hover:text-cognac"
                               >
-                                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                <Trash2
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden="true"
+                                />
                               </button>
                             </div>
                             <div className="mt-1 flex items-center gap-2 text-xs text-muted-ink">
@@ -416,7 +393,7 @@ export function StorefrontClient() {
                                 type="button"
                                 onClick={() => updateQty(item.key, -1)}
                                 aria-label={`Decrease quantity of ${item.title}`}
-                                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-noir transition-colors hover:bg-pure"
+                                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-noir transition-colors hover:bg-pure"
                               >
                                 <Minus className="h-3 w-3" aria-hidden="true" />
                               </button>
@@ -427,14 +404,14 @@ export function StorefrontClient() {
                                 type="button"
                                 onClick={() => updateQty(item.key, 1)}
                                 aria-label={`Increase quantity of ${item.title}`}
-                                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-noir transition-colors hover:bg-pure"
+                                className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-noir transition-colors hover:bg-pure"
                               >
                                 <Plus className="h-3 w-3" aria-hidden="true" />
                               </button>
                             </div>
 
                             <span className="font-mono text-sm font-semibold text-noir tabular-nums">
-                              {formatUsd(item.priceUsd * item.qty)}
+                              {formatPrice(item.priceUsd * item.qty)}
                             </span>
                           </div>
                         </div>
@@ -454,7 +431,7 @@ export function StorefrontClient() {
                         data-testid="bag-subtotal"
                         className="font-mono text-lg font-semibold text-noir tabular-nums"
                       >
-                        {formatUsd(subtotalUsd)}
+                        {formatPrice(subtotalUsd)}
                       </span>
                     </div>
                     <p className="mt-1 text-[11px] text-muted-ink">
@@ -467,7 +444,7 @@ export function StorefrontClient() {
                       type="button"
                       onClick={handleSimulatedCheckout}
                       data-testid="bag-checkout-button"
-                      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-noir px-6 py-3.5 text-sm font-semibold text-linen transition-colors hover:bg-rust"
+                      className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-noir px-6 py-3.5 text-sm font-semibold text-linen transition-colors hover:bg-cognac"
                     >
                       Proceed to Demo Checkout
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -486,7 +463,7 @@ export function StorefrontClient() {
                   <Link
                     href="/funnel"
                     onClick={() => setBagOpen(false)}
-                    className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-rust transition-colors hover:text-rust-hover"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-cognac transition-colors hover:text-cognac-hover"
                   >
                     VIP Styling Concierge
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />

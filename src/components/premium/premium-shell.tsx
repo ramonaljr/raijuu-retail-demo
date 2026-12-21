@@ -45,7 +45,7 @@ export function useHasMounted(): boolean {
 }
 
 /**
- * DRAÉVA-signature circular pill badge with burnt-terracotta dot (#B94A22).
+ * DRAÉVA-signature circular pill badge with deep cognac dot (#7A2E14).
  */
 export function RustDotBadge({
   tone = "white",
@@ -60,24 +60,24 @@ export function RustDotBadge({
     size === "sm"
       ? "h-6 w-6"
       : size === "lg"
-        ? "h-10 w-10"
-        : "h-7 w-7 sm:h-8 sm:w-8";
+        ? "h-9 w-9 sm:h-10 sm:w-10"
+        : "h-6 w-6 sm:h-7 sm:w-7";
 
   const dotClass =
     size === "sm"
       ? "h-1.5 w-1.5"
       : size === "lg"
-        ? "h-2.5 w-2.5"
-        : "h-2 w-2";
+        ? "h-2 w-2"
+        : "h-1.5 w-1.5";
 
   const toneClass =
     tone === "noir"
       ? "bg-noir text-linen"
       : tone === "linen"
-        ? "bg-canvas text-noir border border-line"
+        ? "bg-pure text-noir border border-line/60"
         : tone === "glass"
-          ? "bg-pure/90 text-noir shadow-sm"
-          : "bg-pure text-noir shadow-[0_2px_8px_rgba(23,20,17,0.12)]";
+          ? "bg-pure/95 text-noir shadow-sm"
+          : "bg-pure text-noir shadow-[0_2px_8px_rgba(21,18,15,0.12)]";
 
   return (
     <span
@@ -85,7 +85,7 @@ export function RustDotBadge({
       className={`inline-flex shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-105 ${sizeClass} ${toneClass} ${className}`}
     >
       <span
-        className={`rounded-full bg-rust transition-transform duration-300 group-hover:scale-125 ${dotClass}`}
+        className={`rounded-full bg-cognac transition-transform duration-300 group-hover:scale-125 ${dotClass}`}
       />
     </span>
   );
@@ -100,23 +100,30 @@ export function EyebrowPill({
   className = "",
 }: {
   children: ReactNode;
-  tone?: "light" | "glass" | "dark";
+  tone?: "light" | "glass" | "dark" | "cognac" | "soft";
   className?: string;
 }) {
   const toneClass =
     tone === "glass"
-      ? "border-pure/25 bg-noir/35 text-pure backdrop-blur-md"
-      : tone === "dark"
-        ? "border-linen/15 bg-noir-elevated text-linen/90"
-        : "border-line bg-pure/90 text-noir";
+      ? "border-pure/25 bg-pure/15 text-pure backdrop-blur-md"
+      : tone === "cognac"
+        ? "border-pure/20 bg-pure/14 text-pure/95"
+        : tone === "dark"
+          ? "border-linen/15 bg-noir-elevated text-linen/90"
+          : tone === "soft"
+            ? "border-transparent bg-canvas text-muted-ink"
+            : "border-line bg-pure text-muted-ink";
+
+  const dotColor =
+    tone === "glass" || tone === "cognac" ? "bg-pure/85" : "bg-cognac";
 
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] sm:text-[11px] ${toneClass} ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.18em] sm:px-3.5 sm:py-1.5 sm:text-[10px] ${toneClass} ${className}`}
     >
       <span
         aria-hidden="true"
-        className="h-1.5 w-1.5 rounded-full bg-rust"
+        className={`h-1 w-1 rounded-full ${dotColor}`}
       />
       <span>{children}</span>
     </span>
@@ -126,7 +133,7 @@ export function EyebrowPill({
 export function PremiumShell({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-canvas text-ink selection:bg-rust selection:text-linen">
+      <div className="min-h-screen bg-pure text-ink selection:bg-cognac selection:text-linen">
         {children}
       </div>
     </MotionConfig>

@@ -1,9 +1,6 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { KaevaLogo } from "@/components/kaeva-logo";
 import { BRAND } from "@/lib/kaeva-data";
 import { useHostBrand } from "@/lib/use-host-brand";
 
@@ -14,301 +11,253 @@ interface SiteFooterProps {
 export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
   const hostBrand = useHostBrand();
   const isLight = tone === "light";
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  function handleSubscribe(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!email.trim().includes("@")) return;
-    setSubscribed(true);
-    setEmail("");
-  }
 
   return (
-    <div className={isLight ? "bg-canvas" : "bg-canvas pt-6 sm:pt-10"}>
+    <div
+      className={
+        isLight ? "bg-canvas px-4 pb-6 pt-4" : "bg-pure px-4 pb-6 pt-2 sm:px-6 lg:px-10"
+      }
+    >
       <footer
-        className={`pb-28 pt-16 sm:pt-20 ${
+        className={`mx-auto max-w-[1440px] overflow-hidden rounded-[28px] px-6 pb-20 pt-14 sm:rounded-[32px] sm:px-10 sm:pb-24 sm:pt-16 lg:px-12 ${
           isLight
-            ? "border-t border-line bg-sand text-ink"
-            : "kaeva-grid-dark rounded-t-[28px] bg-noir text-linen sm:rounded-t-[36px]"
+            ? "border border-line bg-oatmeal-warm text-ink"
+            : "bg-obsidian text-linen"
         }`}
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          {/* Top Brand + DRAÉVA 4-Column Structure */}
-          <div className="grid gap-12 pb-14 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-3">
-              <KaevaLogo tone={isLight ? "dark" : "light"} showSubtitle />
-              <p
-                className={`mt-5 max-w-xs text-sm leading-relaxed ${
-                  isLight ? "text-muted-ink" : "text-muted-inverse"
+        {/* Top Row: Brand intro + 4 DRAÉVA numbered columns */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-3">
+            <Link
+              href="/"
+              className={`font-serif text-[22px] uppercase tracking-[0.28em] ${
+                isLight ? "text-noir" : "text-linen"
+              }`}
+            >
+              KAEVA
+            </Link>
+            <p
+              className={`mt-4 max-w-[210px] text-[13px] leading-relaxed ${
+                isLight ? "text-muted-ink" : "text-linen/70"
+              }`}
+            >
+              A considered approach to modern fashion.
+            </p>
+            <p
+              className={`mt-4 font-mono text-[10.5px] ${
+                isLight ? "text-muted-ink" : "text-linen/45"
+              }`}
+            >
+              {BRAND.email}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-9 lg:gap-6">
+            {/* 01 — SHOP */}
+            <div>
+              <h3
+                className={`font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] ${
+                  isLight ? "text-muted-ink" : "text-linen/45"
                 }`}
               >
-                Considered essentials and contemporary tailoring crafted in small
-                seasonal runs across SoHo &amp; Copenhagen.
-              </p>
-              <p
-                className={`mt-4 font-mono text-[11px] tracking-[0.06em] ${
-                  isLight ? "text-muted-ink/80" : "text-linen/50"
-                }`}
-              >
-                {BRAND.address}
-              </p>
+                01 — SHOP
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-[12.5px]">
+                {[
+                  { href: "/#new-arrivals", label: "All Products" },
+                  { href: "/#new-arrivals", label: "New Arrivals" },
+                  { href: "/#collections", label: "Everyday Essentials" },
+                  { href: "/#collections", label: "Modern Tailoring" },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className={`transition-colors ${
+                        isLight
+                          ? "text-ink/80 hover:text-cognac"
+                          : "text-linen/78 hover:text-pure"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5 lg:pl-4">
-              {/* 01 — SHOP */}
-              <div>
-                <h3
-                  className={`font-mono text-[10px] font-medium uppercase tracking-[0.18em] ${
-                    isLight ? "text-rust" : "text-muted-inverse"
-                  }`}
-                >
-                  <span className="text-rust">01</span> — Shop
-                </h3>
-                <ul className="mt-4 space-y-2.5 text-sm">
-                  {[
-                    { href: "/#shop", label: "New Arrivals" },
-                    { href: "/#collections", label: "Everyday Essentials" },
-                    { href: "/#collections", label: "Modern Tailoring" },
-                    { href: "/#collections", label: "Elevated Basics" },
-                    { href: "/#lookbook", label: "Seasonal Lookbook" },
-                  ].map((item) => (
-                    <li key={item.label}>
-                      <Link
-                        href={item.href}
-                        className={`transition-colors ${
-                          isLight
-                            ? "text-ink/80 hover:text-rust"
-                            : "text-linen/78 hover:text-rust-light"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {/* 02 — DISCOVER */}
+            <div>
+              <h3
+                className={`font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] ${
+                  isLight ? "text-muted-ink" : "text-linen/45"
+                }`}
+              >
+                02 — DISCOVER
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-[12.5px]">
+                {[
+                  { href: "/#story", label: "Our Story" },
+                  { href: "/#standards", label: "Kaeva Standard" },
+                  { href: "/basic", label: "Basic Catalog" },
+                  { href: "/funnel", label: "VIP Quiz + CRM" },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className={`transition-colors ${
+                        isLight
+                          ? "text-ink/80 hover:text-cognac"
+                          : "text-linen/78 hover:text-pure"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-              {/* 02 — DISCOVER */}
-              <div>
-                <h3
-                  className={`font-mono text-[10px] font-medium uppercase tracking-[0.18em] ${
-                    isLight ? "text-rust" : "text-muted-inverse"
-                  }`}
-                >
-                  <span className="text-rust">02</span> — Discover
-                </h3>
-                <ul className="mt-4 space-y-2.5 text-sm">
-                  <li>
-                    <Link
-                      href="/#story"
-                      className={`transition-colors ${
-                        isLight
-                          ? "text-ink/80 hover:text-rust"
-                          : "text-linen/78 hover:text-rust-light"
-                      }`}
-                    >
-                      Our Philosophy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/basic"
-                      className={`transition-colors ${
-                        isLight
-                          ? "text-ink/80 hover:text-rust"
-                          : "text-linen/78 hover:text-rust-light"
-                      }`}
-                    >
-                      Basic Catalog
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/"
-                      className={`transition-colors ${
-                        isLight
-                          ? "text-ink/80 hover:text-rust"
-                          : "text-linen/78 hover:text-rust-light"
-                      }`}
-                    >
-                      Premium Flagship
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/funnel"
-                      className={`transition-colors ${
-                        isLight
-                          ? "text-ink/80 hover:text-rust"
-                          : "text-linen/78 hover:text-rust-light"
-                      }`}
-                    >
-                      VIP Quiz + CRM
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-
-              {/* 03 — CUSTOMER CARE */}
-              <div className="col-span-2 sm:col-span-1">
-                <h3
-                  className={`font-mono text-[10px] font-medium uppercase tracking-[0.18em] ${
-                    isLight ? "text-rust" : "text-muted-inverse"
-                  }`}
-                >
-                  <span className="text-rust">03</span> — Customer Care
-                </h3>
-                <ul
-                  className={`mt-4 space-y-2.5 text-sm ${
-                    isLight ? "text-ink/80" : "text-linen/78"
-                  }`}
-                >
-                  <li className="font-mono text-[13px] tabular-nums">
-                    {BRAND.phone}
-                  </li>
-                  <li className="break-all text-[13px]">{BRAND.email}</li>
-                  <li
-                    className={
-                      isLight ? "text-muted-ink" : "text-linen/55"
-                    }
+            {/* 03 — CUSTOMER CARE */}
+            <div>
+              <h3
+                className={`font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] ${
+                  isLight ? "text-muted-ink" : "text-linen/45"
+                }`}
+              >
+                03 — CUSTOMER CARE
+              </h3>
+              <ul
+                className={`mt-4 space-y-2.5 text-[12.5px] ${
+                  isLight ? "text-ink/80" : "text-linen/78"
+                }`}
+              >
+                <li>
+                  <Link href="/funnel" className="transition-colors hover:text-pure">
+                    Shipping &amp; Delivery
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/funnel" className="transition-colors hover:text-pure">
+                    Returns &amp; Exchanges
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/funnel" className="transition-colors hover:text-pure">
+                    Size Guide
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/funnel?view=crm" className="transition-colors hover:text-pure">
+                    Retail CRM Demo
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href={hostBrand.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`underline underline-offset-4 transition-colors ${
+                      isLight
+                        ? "text-noir hover:text-cognac"
+                        : "text-linen hover:text-pure"
+                    }`}
                   >
-                    {BRAND.hours}
-                  </li>
-                  <li>
-                    <Link
-                      href="/#faq"
-                      className={`transition-colors ${
-                        isLight
-                          ? "text-ink/80 hover:text-rust"
-                          : "text-linen/78 hover:text-rust-light"
-                      }`}
-                    >
-                      Sizing &amp; Returns FAQ
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href={hostBrand.bookingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`font-semibold underline underline-offset-4 transition-colors ${
-                        isLight
-                          ? "text-noir hover:text-rust"
-                          : "text-linen hover:text-rust-light"
-                      }`}
-                    >
-                      Book this build →
-                    </a>
-                  </li>
-                </ul>
-              </div>
+                    Book this build →
+                  </a>
+                </li>
+              </ul>
             </div>
 
             {/* 04 — NEWSLETTER */}
-            <div className="lg:col-span-4 lg:pl-6">
+            <div>
               <h3
-                className={`font-mono text-[10px] font-medium uppercase tracking-[0.18em] ${
-                  isLight ? "text-rust" : "text-muted-inverse"
+                className={`font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] ${
+                  isLight ? "text-muted-ink" : "text-linen/45"
                 }`}
               >
-                <span className="text-rust">04</span> — Newsletter
+                04 — NEWSLETTER
               </h3>
               <p
-                className={`mt-4 text-sm leading-relaxed ${
-                  isLight ? "text-muted-ink" : "text-muted-inverse"
+                className={`mt-4 text-[12.5px] leading-relaxed ${
+                  isLight ? "text-muted-ink" : "text-linen/68"
                 }`}
               >
-                Private early access to seasonal drops, archival linen restocks,
-                and SoHo showroom appointments.
+                Stay connected with KAEVA. Discover new collections, thoughtful
+                edits, and stories from our world.
               </p>
-
-              {subscribed ? (
-                <div
-                  className={`mt-4 flex items-center gap-2.5 rounded-full border px-4 py-3 text-xs font-medium ${
-                    isLight
-                      ? "border-rust/30 bg-pure text-noir"
-                      : "border-rust/50 bg-noir-elevated text-linen"
+              <Link
+                href="/#newsletter"
+                className={`group mt-5 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-4 pr-1.5 text-[11.5px] font-medium transition-colors ${
+                  isLight
+                    ? "bg-noir text-linen hover:bg-cognac"
+                    : "bg-pure text-noir hover:bg-linen"
+                }`}
+              >
+                <span>Join the List</span>
+                <span
+                  aria-hidden="true"
+                  className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${
+                    isLight ? "bg-pure" : "bg-noir"
                   }`}
                 >
-                  <CheckCircle2
-                    className="h-4 w-4 shrink-0 text-rust-light"
-                    aria-hidden="true"
-                  />
-                  Added in demo mode — no real emails sent.
-                </div>
-              ) : (
-                <form
-                  onSubmit={handleSubscribe}
-                  className="mt-4 flex flex-col gap-2.5 sm:flex-row"
-                >
-                  <label htmlFor="kaeva-footer-email" className="sr-only">
-                    Email address
-                  </label>
-                  <input
-                    id="kaeva-footer-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className={`min-w-0 flex-1 rounded-full border px-4 py-2.5 text-sm outline-none transition-colors ${
-                      isLight
-                        ? "border-line bg-pure text-ink placeholder:text-muted-ink/60 focus:border-noir"
-                        : "border-linen/15 bg-noir-elevated text-linen placeholder:text-muted-inverse/60 focus:border-rust-light"
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      isLight ? "bg-cognac" : "bg-pure"
                     }`}
                   />
-                  <button
-                    type="submit"
-                    className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-                      isLight
-                        ? "bg-noir text-linen hover:bg-noir-elevated"
-                        : "bg-rust text-linen hover:bg-rust-hover"
-                    }`}
-                  >
-                    Join
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </form>
-              )}
-
-              <p
-                className={`mt-3 font-mono text-[11px] ${
-                  isLight ? "text-muted-ink/80" : "text-linen/45"
-                }`}
-              >
-                {BRAND.shippingNote}
-              </p>
+                </span>
+              </Link>
             </div>
           </div>
+        </div>
 
-          {/* Bottom Legal / Concept Demo Credit */}
-          <div
-            className={`flex flex-col gap-3 border-t pt-6 text-xs sm:flex-row sm:items-center sm:justify-between ${
-              isLight
-                ? "border-line text-muted-ink"
-                : "border-linen/12 text-linen/55"
+        {/* Massive full-width cream KAEVA wordmark matching 6-drava-bot.jpg */}
+        <div
+          aria-hidden="true"
+          className="mt-14 select-none overflow-hidden text-center sm:mt-20"
+        >
+          <span
+            className={`block w-full font-sans text-[clamp(4.4rem,22.5vw,19.5rem)] font-medium uppercase leading-[0.82] tracking-[0.08em] ${
+              isLight ? "text-noir" : "text-[#f5f1eb]"
             }`}
           >
-            <p>
-              © 2026 {BRAND.name} · Fictional fashion storefront &amp;
-              illustrative catalog pricing
-            </p>
-            <p>
-              Concept Demo by{" "}
-              <a
-                href={hostBrand.homeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`underline underline-offset-4 transition-colors ${
+            KAEVA
+          </span>
+        </div>
+
+        {/* Bottom hairline bar */}
+        <div
+          className={`mt-10 flex flex-col gap-3 border-t pt-5 text-[10.5px] sm:flex-row sm:items-center sm:justify-between ${
+            isLight
+              ? "border-line text-muted-ink"
+              : "border-linen/14 text-linen/62"
+          }`}
+        >
+          <p>
+            © 2026 {BRAND.name}. All rights reserved. · Concept Demo by{" "}
+            <a
+              href={hostBrand.homeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 transition-colors hover:text-linen"
+            >
+              {hostBrand.label}
+            </a>
+          </p>
+
+          <div className="flex items-center gap-2">
+            {["INSTAGRAM", "PINTEREST"].map((label) => (
+              <span
+                key={label}
+                className={`rounded-full border px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] ${
                   isLight
-                    ? "text-noir hover:text-rust"
-                    : "text-linen/85 hover:text-rust-light"
+                    ? "border-line text-muted-ink"
+                    : "border-linen/18 text-linen/65"
                 }`}
               >
-                {hostBrand.label}
-              </a>
-            </p>
+                {label}
+              </span>
+            ))}
           </div>
         </div>
       </footer>

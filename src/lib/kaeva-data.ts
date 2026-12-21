@@ -50,10 +50,10 @@ export const COLLECTIONS: CollectionItem[] = [
     slug: "everyday",
     index: "01",
     title: "Everyday Essentials",
-    subtitle: "Crisp shirting, fluid drapery & daily anchors",
+    subtitle: "SHIRTS, KNITWEAR & BASICS",
     description:
       "Relaxed organic poplin and sandwashed silk cut to move seamlessly from morning coffee to gallery evenings.",
-    image: MEDIA.prodShirt,
+    image: MEDIA.prodKnit,
     itemCount: 3,
   },
   {
@@ -61,7 +61,7 @@ export const COLLECTIONS: CollectionItem[] = [
     slug: "tailoring",
     index: "02",
     title: "Modern Tailoring",
-    subtitle: "Architectural wool outerwear & pleated trousers",
+    subtitle: "TROUSERS, JACKETS & COATS",
     description:
       "Soft-shouldered coats, double-breasted blazers, and fluid linen trousers patterned for effortless layering.",
     image: MEDIA.prodCoat,
@@ -72,10 +72,10 @@ export const COLLECTIONS: CollectionItem[] = [
     slug: "basics",
     index: "03",
     title: "Elevated Basics",
-    subtitle: "Fine-gauge merino & ribbed organic cotton",
+    subtitle: "TEES, KNITS & LAYERS",
     description:
       "Breathable natural-fiber foundation pieces knitted on low-tension looms to hold their shape season after season.",
-    image: MEDIA.prodKnit,
+    image: MEDIA.prodShirt,
     itemCount: 2,
   },
 ];
@@ -108,65 +108,46 @@ export const PRODUCTS: Product[] = [
     title: "The Essential Oversized Shirt",
     collection: "everyday",
     collectionLabel: "Everyday Essentials",
-    priceUsd: 145,
+    priceUsd: 95,
     isNew: true,
     colors: [
       { name: "Chalk Ivory", hex: "#F5F1EA" },
       { name: "Oatmeal Sand", hex: "#D6CBB8" },
-      { name: "Espresso Noir", hex: "#171411" },
+      { name: "Espresso Noir", hex: "#15120F" },
     ],
     sizes: ["XS", "S", "M", "L", "XL"],
     fabric: "100% Organic Cotton Poplin · 140gsm",
     fitNote: "Relaxed drop-shoulder silhouette; take your usual size for intended drape.",
     image: MEDIA.prodShirt,
     description:
-      "Cut from long-staple Italian poplin with crisp mother-of-pearl buttons, a curved shirttail hem, and elongated double-pleat cuffs.",
-  },
-  {
-    id: "structured-wool-coat",
-    title: "Structured Wool Atelier Coat",
-    collection: "tailoring",
-    collectionLabel: "Modern Tailoring",
-    priceUsd: 390,
-    isNew: true,
-    colors: [
-      { name: "Warm Camel", hex: "#B08963" },
-      { name: "Espresso Noir", hex: "#171411" },
-      { name: "Stone Taupe", hex: "#8B8176" },
-    ],
-    sizes: ["XS", "S", "M", "L", "XL"],
-    fabric: "90% Virgin Wool, 10% Cashmere · Double-faced",
-    fitNote: "Generous belted column fit engineered to layer smoothly over chunky knits.",
-    image: MEDIA.prodCoat,
-    description:
-      "Hand-finished double-faced wool wrap coat featuring wide architectural lapels, concealed horn buttons, and a removable tie belt.",
+      "A relaxed silhouette with a clean finish. An everyday essential, reimagined.",
   },
   {
     id: "pleated-linen-trouser",
-    title: "Pleated Linen Trouser",
-    collection: "everyday",
-    collectionLabel: "Everyday Essentials",
-    priceUsd: 210,
-    isNew: false,
+    title: "The Modern Tailored Trouser",
+    collection: "tailoring",
+    collectionLabel: "Modern Tailoring",
+    priceUsd: 135,
+    isNew: true,
     colors: [
-      { name: "Espresso Noir", hex: "#171411" },
+      { name: "Espresso Noir", hex: "#15120F" },
       { name: "Raw Linen", hex: "#CFC4B3" },
-      { name: "Terracotta Clay", hex: "#B94A22" },
+      { name: "Deep Cognac", hex: "#7A2E14" },
     ],
     sizes: ["XS", "S", "M", "L", "XL"],
     fabric: "100% Belgian Flax Linen · Enzyme-washed",
     fitNote: "High-waisted wide leg with subtle front pleats; true to waist size.",
     image: MEDIA.prodTailored,
     description:
-      "Full-length tailored trouser with deep double pleats, horn waist tab closure, and softly draped leg volume that resists heavy creasing.",
+      "Refined proportions and effortless comfort for a polished everyday look.",
   },
   {
     id: "ribbed-organic-tank",
-    title: "Ribbed Organic Tank",
+    title: "The Sculpted Knit Top",
     collection: "basics",
     collectionLabel: "Elevated Basics",
-    priceUsd: 85,
-    isNew: false,
+    priceUsd: 78,
+    isNew: true,
     colors: [
       { name: "Alabaster", hex: "#FAF8F4" },
       { name: "Warm Sand", hex: "#D9CFC1" },
@@ -177,7 +158,26 @@ export const PRODUCTS: Product[] = [
     fitNote: "Close-fitting rib knit with clean bound neckline; true to size.",
     image: MEDIA.prodKnit,
     description:
-      "Midweight architectural tank milled with fine vertical ribbing for opaque coverage and clean layering beneath suiting or open shirting.",
+      "A soft, structured knit designed to bring quiet elegance to your wardrobe.",
+  },
+  {
+    id: "structured-wool-coat",
+    title: "The Everyday Structured Jacket",
+    collection: "tailoring",
+    collectionLabel: "Modern Tailoring",
+    priceUsd: 210,
+    isNew: true,
+    colors: [
+      { name: "Warm Camel", hex: "#B08963" },
+      { name: "Espresso Noir", hex: "#15120F" },
+      { name: "Stone Taupe", hex: "#8B8176" },
+    ],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    fabric: "90% Virgin Wool, 10% Cashmere · Double-faced",
+    fitNote: "Generous belted column fit engineered to layer smoothly over chunky knits.",
+    image: MEDIA.prodCoat,
+    description:
+      "A contemporary layer with understated details and timeless appeal.",
   },
   {
     id: "double-breasted-sand-blazer",
@@ -982,10 +982,102 @@ export const CRM_SIMULATED_LEADS: Array<Omit<CrmLead, "id" | "lastTouch" | "mess
   },
 ];
 
+export interface EditorialEditRow {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  caption: string;
+}
+
+export const KAEVA_EDIT_ROWS: EditorialEditRow[] = [
+  {
+    id: "versatile-pieces",
+    number: "01",
+    title: "Versatile pieces",
+    description:
+      "Designed to work together, so every outfit feels effortless.",
+    image: MEDIA.lookbook2,
+    imageAlt: "Two models wearing tonal sand trenches in sunlit minimalist architecture",
+    caption: "AW26 · Modular Layering",
+  },
+  {
+    id: "thoughtful-details",
+    number: "02",
+    title: "Thoughtful details",
+    description:
+      "Clean finishes, refined cuffs and considered proportions.",
+    image: MEDIA.lookbook1,
+    imageAlt: "Woman in warm stone trench coat at coastal golden hour",
+    caption: "AW26 · Tailored Precision",
+  },
+  {
+    id: "timeless-design",
+    number: "03",
+    title: "Timeless design",
+    description:
+      "Silhouettes made to stay relevant beyond the season.",
+    image: MEDIA.prodCoat,
+    imageAlt: "Belted double-faced camel wool coat against stone wall",
+    caption: "AW26 · Quiet Permanence",
+  },
+  {
+    id: "built-with-intention",
+    number: "04",
+    title: "Built with intention",
+    description:
+      "Fewer, better pieces that become part of your everyday.",
+    image: MEDIA.heroEditorial,
+    imageAlt: "Model in oatmeal merino crewneck knit against warm walnut paneling",
+    caption: "AW26 · Natural Fibers",
+  },
+];
+
+export const KAEVA_STANDARDS = [
+  {
+    id: "thoughtful-design",
+    number: "01",
+    title: "Thoughtful Design",
+    description: "Every detail is considered, from silhouette to finishing.",
+  },
+  {
+    id: "everyday-versatility",
+    number: "02",
+    title: "Everyday Versatility",
+    description:
+      "Designed to work effortlessly across different moments and occasions.",
+  },
+  {
+    id: "selected-materials",
+    number: "03",
+    title: "Carefully Selected Materials",
+    description:
+      "A considered approach to fabrics, texture, and lasting comfort.",
+  },
+  {
+    id: "refined-experience",
+    number: "04",
+    title: "A Refined Experience",
+    description:
+      "From discovery to delivery, every interaction reflects our commitment to simplicity.",
+  },
+] as const;
+
 export function formatUsd(amount: number): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+export function formatPrice(amount: number): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(amount);
 }
