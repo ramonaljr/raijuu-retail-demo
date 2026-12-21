@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { MotionConfig, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useReducedMotion,
+} from "motion/react";
 import { LayoutDashboard, Sparkles } from "lucide-react";
 import { CRM_INITIAL_LEADS, type CrmLead } from "@/lib/kaeva-data";
 import { FunnelFlow } from "@/components/funnel/funnel-flow";
@@ -50,7 +55,8 @@ export function FunnelWorkspace() {
         lead.id === leadId
           ? {
               ...lead,
-              lastTouch: `Fitting: ${slot}`,
+              fittingSlot: slot,
+              lastTouch: "Just now",
               messages: [
                 ...lead.messages,
                 {
@@ -71,33 +77,17 @@ export function FunnelWorkspace() {
     setView("crm");
   }
 
-  function handleSimulatedAdded() {
-    setNewBadgeCount((n) => n + 1);
-  }
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 sm:pt-10 lg:px-10">
         {/* Perspective Switcher Row */}
         <div className="mb-8 flex flex-col gap-5 border-b border-linen/10 pb-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-linen/14 bg-noir-elevated px-3 py-1">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-rust-light"
-                aria-hidden="true"
-              />
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-linen/80">
-                Interactive Retail Conversion Architecture
-              </span>
-            </div>
-            <h1 className="mt-3 font-serif text-4xl leading-[1.04] tracking-[-0.015em] text-linen sm:text-5xl">
-              VIP Capsule Quiz{" "}
-              <span className="italic text-rust-light">+</span> Retail GHL CRM
+          <div data-hide-in-crm className="max-w-2xl">
+            <h1 className="mt-3 font-medium tracking-[-0.035em] text-4xl leading-[1.04] text-linen sm:text-5xl">
+              Take the style quiz, then see it in the CRM.
             </h1>
             <p className="mt-2.5 text-sm leading-relaxed text-muted-inverse sm:text-[15px]">
-              Complete the shopper styling quiz in Tab 1, then switch to Tab 2 to
-              inspect the live pipeline card, abandoned-cart SMS recovery, and
-              automated 5-node workflow.
+              Answer as a shopper. Your picks show up in the Retail CRM tab.
             </p>
           </div>
 
@@ -112,7 +102,7 @@ export function FunnelWorkspace() {
               role="tab"
               aria-selected={view === "funnel"}
               onClick={() => setView("funnel")}
-              className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold whitespace-nowrap transition-colors sm:px-5 sm:text-sm ${
+              className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold whitespace-nowrap transition-colors max-sm:px-3 sm:px-5 sm:text-sm ${
                 view === "funnel"
                   ? "text-noir"
                   : "text-linen/75 hover:text-linen"
@@ -129,7 +119,10 @@ export function FunnelWorkspace() {
                   className="absolute inset-0 rounded-full bg-linen"
                 />
               ) : null}
-              <Sparkles className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+              <Sparkles
+                className="relative z-10 h-3.5 w-3.5 max-sm:hidden"
+                aria-hidden="true"
+              />
               <span className="relative z-10">VIP Style Quiz Funnel</span>
             </button>
 
@@ -138,10 +131,8 @@ export function FunnelWorkspace() {
               role="tab"
               aria-selected={view === "crm"}
               onClick={() => setView("crm")}
-              className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold whitespace-nowrap transition-colors sm:px-5 sm:text-sm ${
-                view === "crm"
-                  ? "text-linen"
-                  : "text-linen/75 hover:text-linen"
+              className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold whitespace-nowrap transition-colors max-sm:px-3 sm:px-5 sm:text-sm ${
+                view === "crm" ? "text-linen" : "text-linen/75 hover:text-linen"
               }`}
             >
               {view === "crm" ? (
@@ -156,13 +147,13 @@ export function FunnelWorkspace() {
                 />
               ) : null}
               <LayoutDashboard
-                className="relative z-10 h-3.5 w-3.5"
+                className="relative z-10 h-3.5 w-3.5 max-sm:hidden"
                 aria-hidden="true"
               />
-              <span className="relative z-10">Retail GHL CRM</span>
+              <span className="relative z-10">Retail CRM</span>
               {newBadgeCount > 0 ? (
                 <span
-                  className={`relative z-10 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold tabular-nums ${
+                  className={`relative z-10 rounded-full px-2 py-0.5 font-mono text-[12px] font-semibold tabular-nums ${
                     view === "crm"
                       ? "bg-noir/40 text-linen"
                       : "bg-rust text-linen"
@@ -176,20 +167,29 @@ export function FunnelWorkspace() {
         </div>
 
         {/* Active Perspective View */}
-        {view === "funnel" ? (
-          <FunnelFlow
-            onLeadCreated={handleLeadCreated}
-            onSlotBooked={handleSlotBooked}
-            onInspectInCrm={handleInspectInCrm}
-          />
-        ) : (
-          <CrmDashboard
-            leads={leads}
-            setLeads={setLeads}
-            focusedLeadId={focusedLeadId}
-            onSimulatedAdded={handleSimulatedAdded}
-          />
-        )}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={view}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.4 } }}
+            exit={{ opacity: 0, y: -14, transition: { duration: 0.2 } }}
+          >
+            {view === "funnel" ? (
+              <FunnelFlow
+                onLeadCreated={handleLeadCreated}
+                onSlotBooked={handleSlotBooked}
+                onInspectInCrm={handleInspectInCrm}
+              />
+            ) : (
+              <CrmDashboard
+                leads={leads}
+                setLeads={setLeads}
+                focusedLeadId={focusedLeadId}
+                onOpenFunnel={() => setView("funnel")}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </MotionConfig>
   );

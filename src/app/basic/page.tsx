@@ -26,7 +26,7 @@ export default function BasicRetailPage() {
 
           <nav
             aria-label="Catalog navigation"
-            className="hidden items-center gap-7 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-ink md:flex"
+            className="hidden items-center gap-7 font-mono text-[12px] uppercase tracking-[0.16em] text-muted-ink md:flex"
           >
             <a href="#catalog" className="transition-colors hover:text-noir">
               Catalog
@@ -57,7 +57,7 @@ export default function BasicRetailPage() {
         <section className="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pt-14">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-sand/70 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-noir">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-sand/70 px-3.5 py-1.5 font-mono text-[12px] uppercase tracking-[0.16em] text-noir">
                 <span className="h-1.5 w-1.5 rounded-full bg-rust" aria-hidden="true" />
                 {BRAND.availability} · Basic Brochure Tier
               </span>
@@ -124,7 +124,7 @@ export default function BasicRetailPage() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-xl">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-rust">
+                <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-rust">
                   Selected Pieces
                 </p>
                 <h2 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-noir sm:text-4xl">
@@ -152,13 +152,13 @@ export default function BasicRetailPage() {
                       className="h-full w-full object-cover object-top"
                     />
                     {product.isNew ? (
-                      <span className="absolute left-3 top-3 rounded-full bg-pure/90 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-noir backdrop-blur-sm">
+                      <span className="absolute left-3 top-3 rounded-full bg-pure/90 px-2.5 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-noir backdrop-blur-sm">
                         New
                       </span>
                     ) : null}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
+                    <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
                       {product.collectionLabel}
                     </p>
                     <h3 className="mt-1.5 text-base font-semibold leading-snug text-noir">
@@ -201,7 +201,7 @@ export default function BasicRetailPage() {
               </div>
             </div>
             <div className="lg:col-span-6 lg:pl-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-rust">
+              <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-rust">
                 Our Story
               </p>
               <h2 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-noir sm:text-4xl">
@@ -219,19 +219,19 @@ export default function BasicRetailPage() {
               </p>
               <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+                  <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
                     Batch Size
                   </dt>
                   <dd className="mt-1 font-serif text-2xl text-noir">180 pcs</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+                  <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
                     Natural Fibers
                   </dt>
                   <dd className="mt-1 font-serif text-2xl text-noir">100%</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-ink">
+                  <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-ink">
                     Showrooms
                   </dt>
                   <dd className="mt-1 font-serif text-2xl text-noir">NY · CPH</dd>
@@ -248,7 +248,7 @@ export default function BasicRetailPage() {
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-xl">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-rust">
+              <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-rust">
                 Client Notes
               </p>
               <h2 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-noir sm:text-4xl">
@@ -282,7 +282,7 @@ export default function BasicRetailPage() {
                       <p className="text-sm font-semibold text-noir">
                         {review.name}
                       </p>
-                      <p className="font-mono text-[11px] text-muted-ink">
+                      <p className="font-mono text-[12px] text-muted-ink">
                         {review.item} · {review.location}
                       </p>
                     </div>
@@ -300,7 +300,7 @@ export default function BasicRetailPage() {
         >
           <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-rust">
+              <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-rust">
                 Wholesale &amp; Styling
               </p>
               <h2 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-noir sm:text-4xl">

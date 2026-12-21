@@ -119,7 +119,7 @@ export function EyebrowPill({
 
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.18em] sm:px-3.5 sm:py-1.5 sm:text-[10px] ${toneClass} ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.18em] sm:px-3.5 sm:py-1.5 sm:text-[12px] ${toneClass} ${className}`}
     >
       <span
         aria-hidden="true"

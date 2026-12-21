@@ -5,7 +5,7 @@ export const BRAND = {
   wordmark: "KAEVA",
   tagline: "Contemporary Wardrobe & Considered Essentials",
   description:
-    "Quiet architectural silhouettes cut from Belgian flax linen, virgin merino, and unbleached cotton poplin — designed in small seasonal runs across SoHo & Copenhagen.",
+    "Quiet architectural silhouettes cut from Belgian flax linen, virgin merino, and unbleached cotton poplin, designed in small seasonal runs across SoHo & Copenhagen.",
   city: "SoHo NY & Copenhagen",
   address: "118 Mercer St, SoHo, New York · Bredgade 42, Copenhagen",
   phone: "(212) 555-0149",
@@ -52,7 +52,7 @@ export const COLLECTIONS: CollectionItem[] = [
     title: "Everyday Essentials",
     subtitle: "SHIRTS, KNITWEAR & BASICS",
     description:
-      "Relaxed organic poplin and sandwashed silk cut to move seamlessly from morning coffee to gallery evenings.",
+      "Relaxed organic poplin and sandwashed silk cut to go from morning coffee to a gallery evening.",
     image: MEDIA.prodKnit,
     itemCount: 3,
   },
@@ -456,7 +456,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-demo",
     question: "Is this a live ecommerce store?",
     answer:
-      "No — Kaeva Atelier is a concept demonstration storefront illustrating catalog UX, slide-over shopping bag flows, abandoned-cart SMS recovery, and GoHighLevel retail CRM automation. No real charges or messages occur.",
+      "No, Kaeva Atelier is a concept demonstration storefront illustrating catalog UX, slide-over shopping bag flows, abandoned-cart SMS recovery, and GoHighLevel retail CRM automation. No real charges or messages occur.",
   },
 ];
 
@@ -478,7 +478,7 @@ export const FUNNEL_STYLE_OPTIONS: FunnelOption[] = [
     label: "Modern Tailoring",
     sublabel: "Structured coats, double-breasted blazers & pleated trousers",
     scoreBonus: 28,
-    tag: "High AOV",
+    tag: "Popular",
   },
   {
     id: "relaxed-minimalism",
@@ -759,6 +759,7 @@ export interface CrmLead {
   size: GarmentSize;
   assignedStylist: string;
   lastTouch: string;
+  fittingSlot?: string;
   isLiveSubmission?: boolean;
   messages: CrmMessage[];
 }
@@ -788,7 +789,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
       {
         id: "m2",
         sender: "atelier",
-        text: "Hi Maya — we held your Camel Wool Coat (S) for 12 hours. Would you like our sizing note or a 10% VIP code (KAEVA-VIP10) to complete express checkout?",
+        text: "Hi Maya, we held your Camel Wool Coat (S) for 12 hours. Would you like our sizing note or a 10% VIP code (KAEVA-VIP10) to complete express checkout?",
         time: "10:15 AM",
       },
     ],
@@ -846,7 +847,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
       {
         id: "m6",
         sender: "shopper",
-        text: "HOLD please — excited to compare the shoulder drape in person.",
+        text: "HOLD please, excited to compare the shoulder drape in person.",
         time: "9:34 AM",
       },
     ],
@@ -898,7 +899,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
       {
         id: "m9",
         sender: "atelier",
-        text: "Early access unlocked for Ingrid — the Burnt Sienna Silk Bias Skirt arrives 48h ahead of public release.",
+        text: "Early access unlocked for Ingrid, the Burnt Sienna Silk Bias Skirt arrives 48h ahead of public release.",
         time: "Yesterday",
       },
       {
@@ -933,7 +934,7 @@ export const CRM_INITIAL_LEADS: CrmLead[] = [
       {
         id: "m12",
         sender: "shopper",
-        text: "Love the blazer — let me know as soon as the espresso trouser restocks in M.",
+        text: "Love the blazer! Let me know as soon as the espresso trouser restocks in M.",
         time: "2 days ago",
       },
     ],

@@ -270,7 +270,7 @@ export function StorefrontClient() {
                     <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-cognac-soft text-cognac">
                       <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                     </span>
-                    <p className="mt-5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cognac">
+                    <p className="mt-5 font-mono text-[12px] font-semibold uppercase tracking-[0.18em] text-cognac">
                       Order Ref · KAEVA-2026-4812
                     </p>
                     <h3 className="mt-2 text-2xl font-medium tracking-[-0.025em] text-noir">
@@ -287,7 +287,7 @@ export function StorefrontClient() {
                         onClick={() => setBagOpen(false)}
                         className="inline-flex items-center justify-center gap-2 rounded-full bg-noir px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-linen transition-colors hover:bg-cognac"
                       >
-                        Inspect Retail GHL CRM
+                        Inspect Retail CRM
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
                       <button
@@ -326,7 +326,7 @@ export function StorefrontClient() {
                             <p className="truncate text-xs font-semibold text-noir">
                               {product.title}
                             </p>
-                            <p className="mt-0.5 font-mono text-[11px] text-muted-ink tabular-nums">
+                            <p className="mt-0.5 font-mono text-[12px] text-muted-ink tabular-nums">
                               {formatPrice(product.priceUsd)}
                             </p>
                           </div>
@@ -335,7 +335,7 @@ export function StorefrontClient() {
                             onClick={() =>
                               addToBag(product, product.colors[0], "M")
                             }
-                            className="cursor-pointer rounded-full bg-noir px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-linen transition-colors hover:bg-cognac"
+                            className="cursor-pointer rounded-full bg-noir px-3 py-1.5 font-mono text-[12px] font-semibold uppercase tracking-[0.1em] text-linen transition-colors hover:bg-cognac"
                           >
                             Add
                           </button>
@@ -381,7 +381,7 @@ export function StorefrontClient() {
                               />
                               <span className="truncate">{item.colorName}</span>
                               <span>·</span>
-                              <span className="font-mono text-[11px] font-medium text-noir">
+                              <span className="font-mono text-[12px] font-medium text-noir">
                                 {item.size}
                               </span>
                             </div>
@@ -434,7 +434,7 @@ export function StorefrontClient() {
                         {formatPrice(subtotalUsd)}
                       </span>
                     </div>
-                    <p className="mt-1 text-[11px] text-muted-ink">
+                    <p className="mt-1 text-[12px] text-muted-ink">
                       {remainingForFreeShipping === 0
                         ? "Express shipping: Complimentary"
                         : "Shipping & taxes calculated in simulated checkout"}
@@ -457,13 +457,13 @@ export function StorefrontClient() {
                     cartItems.length > 0 ? "mt-3 border-t border-line pt-3" : ""
                   } flex items-center justify-between`}
                 >
-                  <span className="text-[11px] text-muted-ink">
+                  <span className="text-[12px] text-muted-ink">
                     Need sizing help?
                   </span>
                   <Link
                     href="/funnel"
                     onClick={() => setBagOpen(false)}
-                    className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-cognac transition-colors hover:text-cognac-hover"
+                    className="inline-flex items-center gap-1 font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-cognac transition-colors hover:text-cognac-hover"
                   >
                     VIP Styling Concierge
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />

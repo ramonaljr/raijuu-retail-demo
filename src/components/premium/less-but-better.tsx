@@ -39,7 +39,7 @@ export function LessButBetter() {
         {/* Subtle eyebrow + uppercase micro index */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <EyebrowPill tone="soft">A Kaeva Edit</EyebrowPill>
-          <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted-ink sm:text-[10px]">
+          <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted-ink sm:text-[12px]">
             Versatile Pieces · Thoughtful Details · Timeless Design
           </p>
         </div>
@@ -83,7 +83,7 @@ export function LessButBetter() {
 
               {/* Quiet floating caption */}
               <div className="pointer-events-none absolute bottom-4 left-4">
-                <span className="rounded-full border border-pure/25 bg-noir/45 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-pure backdrop-blur-md">
+                <span className="rounded-full border border-pure/25 bg-noir/45 px-3 py-1 font-mono text-[12px] uppercase tracking-[0.16em] text-pure backdrop-blur-md">
                   {activeItem.number} · {activeItem.caption}
                 </span>
               </div>
@@ -135,7 +135,7 @@ export function LessButBetter() {
                     ) : null}
 
                     <span
-                      className={`relative z-10 font-mono text-[10.5px] tabular-nums transition-colors ${
+                      className={`relative z-10 font-mono text-[12px] tabular-nums transition-colors ${
                         isActive ? "text-linen/75" : "text-muted-ink"
                       }`}
                     >
@@ -168,7 +168,7 @@ export function LessButBetter() {
               </a>
               <Link
                 href="/funnel"
-                className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-cognac hover:decoration-cognac"
+                className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-cognac hover:decoration-cognac"
               >
                 Book 1:1 Styling
               </Link>

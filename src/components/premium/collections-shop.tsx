@@ -54,7 +54,7 @@ function CollectionBannerCard({
         delay: index * 0.08,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group relative flex aspect-[4/4.7] w-full cursor-pointer flex-col justify-end overflow-hidden rounded-[22px] bg-sand p-6 text-left transition-shadow duration-300 hover:shadow-[0_24px_56px_-26px_rgba(21,18,15,0.38)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cognac sm:p-7 ${
+      className={`group relative flex aspect-[4/4.7] w-full min-w-0 cursor-pointer flex-col justify-end overflow-hidden rounded-[22px] bg-sand p-6 text-left transition-[flex-grow,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:aspect-auto md:h-[clamp(420px,44vw,620px)] md:flex-[1_1_0%] md:hover:grow-[1.75] md:focus-visible:grow-[1.75] hover:shadow-[0_24px_56px_-26px_rgba(21,18,15,0.38)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cognac sm:p-7 ${
         isActive ? "ring-2 ring-cognac ring-offset-2 ring-offset-pure" : ""
       }`}
     >
@@ -72,12 +72,15 @@ function CollectionBannerCard({
       {/* Bottom lockup matching DRAÉVA 3-card row */}
       <div className="relative z-10 flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-pure/80">
+          <p className="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-pure/80">
             {collection.subtitle}
           </p>
           <h3 className="mt-1 text-[1.45rem] font-medium leading-tight tracking-[-0.025em] text-pure sm:text-[1.6rem]">
             {collection.title}
           </h3>
+          <span className="mt-2 block max-w-[34ch] text-[13px] leading-relaxed text-pure/85 md:max-h-0 md:w-[34ch] md:overflow-hidden md:opacity-0 md:transition-[max-height,opacity] md:duration-500 md:group-hover:max-h-24 md:group-hover:opacity-100 md:group-hover:delay-200 md:group-focus-visible:max-h-24 md:group-focus-visible:opacity-100">
+            {collection.description}
+          </span>
         </div>
         <RustDotBadge tone="white" size="lg" />
       </div>
@@ -124,7 +127,7 @@ function ProductCard({ product, onAddToBag, onQuickView }: ProductCardProps) {
 
         {/* Quiet NEW pill */}
         {product.isNew ? (
-          <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-pure/92 px-2.5 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-noir shadow-sm backdrop-blur-sm">
+          <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-pure/92 px-2.5 py-1 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-noir shadow-sm backdrop-blur-sm">
             NEW
           </span>
         ) : null}
@@ -144,7 +147,7 @@ function ProductCard({ product, onAddToBag, onQuickView }: ProductCardProps) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedSize(size)}
-                  className={`flex-1 cursor-pointer rounded-full py-1 font-mono text-[9.5px] font-medium transition-colors ${
+                  className={`flex-1 cursor-pointer rounded-full py-1 font-mono text-[12px] font-medium transition-colors ${
                     active
                       ? "bg-noir text-linen"
                       : "bg-canvas text-muted-ink hover:bg-sand hover:text-noir"
@@ -159,7 +162,7 @@ function ProductCard({ product, onAddToBag, onQuickView }: ProductCardProps) {
             type="button"
             data-testid={`add-to-bag-${product.id}`}
             onClick={() => handleAdd(selectedSize)}
-            className={`inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full py-1.5 text-[11px] font-semibold tracking-[-0.01em] transition-colors ${
+            className={`inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full py-1.5 text-[12px] font-semibold tracking-[-0.01em] transition-colors ${
               justAdded
                 ? "bg-cognac text-linen"
                 : "bg-noir text-linen hover:bg-cognac"
@@ -204,7 +207,7 @@ function ProductCard({ product, onAddToBag, onQuickView }: ProductCardProps) {
             type="button"
             onClick={() => handleAdd("M")}
             aria-label={`Add ${product.title} size M to bag`}
-            className="inline-flex items-center gap-1 rounded-full border border-line bg-pure px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-noir transition-colors hover:border-noir hover:bg-noir hover:text-linen sm:hidden"
+            className="inline-flex items-center gap-1 rounded-full border border-line bg-pure px-3 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.1em] text-noir transition-colors hover:border-noir hover:bg-noir hover:text-linen sm:hidden"
           >
             <Plus className="h-2.5 w-2.5" aria-hidden="true" />
             Bag
@@ -305,7 +308,7 @@ function QuickViewModal({
                 className="h-full w-full object-cover object-top"
               />
               {product.isNew ? (
-                <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-pure/95 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-noir">
+                <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-pure/95 px-3 py-1 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-noir">
                   NEW
                 </span>
               ) : null}
@@ -313,7 +316,7 @@ function QuickViewModal({
 
             <div className="flex flex-col justify-between p-6 sm:p-8">
               <div>
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-cognac">
+                <p className="font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-cognac">
                   {product.collectionLabel}
                 </p>
                 <h3 className="mt-2 text-2xl font-medium leading-tight tracking-[-0.025em] text-noir">
@@ -329,7 +332,7 @@ function QuickViewModal({
 
                 <div className="mt-5 space-y-2 rounded-2xl border border-line bg-canvas/60 p-4 text-xs">
                   <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
+                    <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
                       Textile
                     </span>
                     <p className="mt-0.5 font-medium text-noir">
@@ -337,7 +340,7 @@ function QuickViewModal({
                     </p>
                   </div>
                   <div className="border-t border-line pt-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
+                    <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
                       Fit Note
                     </span>
                     <p className="mt-0.5 text-muted-ink">{product.fitNote}</p>
@@ -346,7 +349,7 @@ function QuickViewModal({
 
                 {/* Color Selection */}
                 <div className="mt-5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
                     Color — <span className="text-noir">{selectedColor.name}</span>
                   </p>
                   <div className="mt-2 flex items-center gap-2">
@@ -377,7 +380,7 @@ function QuickViewModal({
 
                 {/* Size Selection */}
                 <div className="mt-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-ink">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
                     Size
                   </p>
                   <div className="mt-2 flex items-center gap-1.5">
@@ -418,7 +421,7 @@ function QuickViewModal({
                 <Link
                   href="/funnel"
                   onClick={onClose}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted-ink transition-colors hover:text-cognac"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-muted-ink transition-colors hover:text-cognac"
                 >
                   Need sizing advice? Open Styling Quiz
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -526,7 +529,7 @@ export function CollectionsShop({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+          <div className="flex flex-col gap-5 md:flex-row lg:gap-6">
             {COLLECTIONS.map((col, idx) => (
               <CollectionBannerCard
                 key={col.id}
@@ -592,7 +595,7 @@ export function CollectionsShop({
                   <button
                     type="button"
                     onClick={() => onSelectCollection("all")}
-                    className="cursor-pointer rounded-full bg-canvas px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-cognac transition-colors hover:bg-sand"
+                    className="cursor-pointer rounded-full bg-canvas px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.14em] text-cognac transition-colors hover:bg-sand"
                   >
                     Clear Filter ×
                   </button>

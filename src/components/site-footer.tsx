@@ -44,7 +44,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
               A considered approach to modern fashion.
             </p>
             <p
-              className={`mt-4 font-mono text-[10.5px] ${
+              className={`mt-4 font-mono text-[12px] ${
                 isLight ? "text-muted-ink" : "text-linen/45"
               }`}
             >
@@ -56,7 +56,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
             {/* 01 — SHOP */}
             <div>
               <h3
-                className={`font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] ${
+                className={`font-mono text-[12px] font-medium uppercase tracking-[0.16em] ${
                   isLight ? "text-muted-ink" : "text-linen/45"
                 }`}
               >
@@ -88,7 +88,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
             {/* 02 — DISCOVER */}
             <div>
               <h3
-                className={`font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] ${
+                className={`font-mono text-[12px] font-medium uppercase tracking-[0.16em] ${
                   isLight ? "text-muted-ink" : "text-linen/45"
                 }`}
               >
@@ -120,7 +120,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
             {/* 03 — CUSTOMER CARE */}
             <div>
               <h3
-                className={`font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] ${
+                className={`font-mono text-[12px] font-medium uppercase tracking-[0.16em] ${
                   isLight ? "text-muted-ink" : "text-linen/45"
                 }`}
               >
@@ -171,7 +171,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
             {/* 04 — NEWSLETTER */}
             <div>
               <h3
-                className={`font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] ${
+                className={`font-mono text-[12px] font-medium uppercase tracking-[0.16em] ${
                   isLight ? "text-muted-ink" : "text-linen/45"
                 }`}
               >
@@ -187,7 +187,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
               </p>
               <Link
                 href="/#newsletter"
-                className={`group mt-5 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-4 pr-1.5 text-[11.5px] font-medium transition-colors ${
+                className={`group mt-5 inline-flex items-center gap-2.5 rounded-full py-1.5 pl-4 pr-1.5 text-[12px] font-medium transition-colors ${
                   isLight
                     ? "bg-noir text-linen hover:bg-cognac"
                     : "bg-pure text-noir hover:bg-linen"
@@ -227,7 +227,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
 
         {/* Bottom hairline bar */}
         <div
-          className={`mt-10 flex flex-col gap-3 border-t pt-5 text-[10.5px] sm:flex-row sm:items-center sm:justify-between ${
+          className={`mt-10 flex flex-col gap-3 border-t pt-5 text-[12px] sm:flex-row sm:items-center sm:justify-between ${
             isLight
               ? "border-line text-muted-ink"
               : "border-linen/14 text-linen/62"
@@ -249,7 +249,7 @@ export function SiteFooter({ tone = "dark" }: SiteFooterProps) {
             {["INSTAGRAM", "PINTEREST"].map((label) => (
               <span
                 key={label}
-                className={`rounded-full border px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] ${
+                className={`rounded-full border px-3 py-1 font-mono text-[12px] uppercase tracking-[0.14em] ${
                   isLight
                     ? "border-line text-muted-ink"
                     : "border-linen/18 text-linen/65"

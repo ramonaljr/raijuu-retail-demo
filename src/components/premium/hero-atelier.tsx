@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Plus } from "lucide-react";
+import { HeadlineReveal } from "@/components/premium/headline-reveal";
 import {
   MEDIA,
   PRODUCTS,
@@ -56,7 +57,7 @@ export function HeroAtelier({ onAddToBag, onQuickView }: HeroAtelierProps) {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Rounded warm editorial campaign frame */}
-        <div className="relative flex min-h-[640px] flex-col justify-between overflow-hidden rounded-[24px] bg-[#2a211b] sm:min-h-[650px] sm:rounded-[28px] lg:h-[min(calc(100svh-182px),680px)] lg:min-h-[560px]">
+        <div className="relative flex min-h-[640px] flex-col justify-between overflow-hidden rounded-[24px] bg-[#2a211b] sm:min-h-[650px] sm:rounded-[28px] lg:min-h-[min(calc(100svh-182px),760px)]">
           {/* Full-bleed warm editorial photo with gentle scroll parallax */}
           <motion.div
             aria-hidden="true"
@@ -88,9 +89,9 @@ export function HeroAtelier({ onAddToBag, onQuickView }: HeroAtelierProps) {
               initial={reducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:mt-24"
+              className=""
             >
-              <EyebrowPill tone="glass">The New Season — 2026</EyebrowPill>
+              <EyebrowPill tone="glass">The New Season 2026</EyebrowPill>
             </motion.div>
 
             {/* Top-right floating Quick-Add card (wired to Bag Drawer) */}
@@ -118,7 +119,7 @@ export function HeroAtelier({ onAddToBag, onQuickView }: HeroAtelierProps) {
                   />
                 </button>
                 <div className="min-w-0 flex-1 pr-1">
-                  <p className="font-mono text-[9.5px] font-medium uppercase tracking-[0.14em] text-muted-ink">
+                  <p className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-muted-ink">
                     Just Arrived
                   </p>
                   <button
@@ -129,7 +130,7 @@ export function HeroAtelier({ onAddToBag, onQuickView }: HeroAtelierProps) {
                     {featuredProduct.title}
                   </button>
                   <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-medium text-muted-ink tabular-nums">
+                    <span className="font-mono text-[12px] font-medium text-muted-ink tabular-nums">
                       {formatPrice(featuredProduct.priceUsd)}
                     </span>
                     <button
@@ -142,7 +143,7 @@ export function HeroAtelier({ onAddToBag, onQuickView }: HeroAtelierProps) {
                           "M",
                         )
                       }
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-noir px-2.5 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.1em] text-linen transition-colors hover:bg-cognac"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-noir px-2.5 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.1em] text-linen transition-colors hover:bg-cognac"
                     >
                       <Plus className="h-2.5 w-2.5" aria-hidden="true" />
                       Add
@@ -156,28 +157,19 @@ export function HeroAtelier({ onAddToBag, onQuickView }: HeroAtelierProps) {
           {/* Bottom Editorial Lockup: Monumental Headline + Dual Pill CTAs */}
           <motion.div
             style={reducedMotion ? undefined : { y: contentY }}
-            className="relative z-10 flex flex-col gap-5 px-5 pb-7 pt-44 sm:p-8 sm:pb-10 sm:pt-20 lg:p-10 lg:pb-10"
+            className="relative z-10 flex flex-col gap-5 px-5 pb-7 pt-44 sm:p-8 sm:pb-10 sm:pt-20 lg:p-10 lg:pt-4"
           >
             <div className="max-w-[660px]">
-              <motion.h1
-                initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.78,
-                  delay: 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="text-[clamp(2.65rem,6vw,5.15rem)] font-medium leading-[0.98] tracking-[-0.04em] text-pure"
-              >
-                Designed
+              <h1 className="text-[clamp(2.9rem,min(8.3vw,12svh),7.5rem)] font-medium leading-[0.92] tracking-[-0.05em] text-pure">
+                <HeadlineReveal text="Designed" />
                 <br />
-                for the{" "}
+                <HeadlineReveal text="for the" delay={0.08} />{" "}
                 <span className="font-serif text-[1.12em] font-normal italic tracking-[-0.01em] text-linen">
-                  Art
+                  <HeadlineReveal text="Art" delay={0.2} />
                 </span>
                 <br />
-                of Everyday.
-              </motion.h1>
+                <HeadlineReveal text="of Everyday." delay={0.28} />
+              </h1>
 
               <motion.p
                 initial={reducedMotion ? false : { opacity: 0, y: 14 }}
@@ -207,7 +199,7 @@ export function HeroAtelier({ onAddToBag, onQuickView }: HeroAtelierProps) {
                 <ScrollcraftMagnet strength={0.16} maxOffset={8}>
                   <a
                     href="#new-arrivals"
-                    className="group inline-flex items-center gap-3 rounded-full bg-noir py-1.5 pl-5 pr-1.5 text-[12.5px] font-medium tracking-[-0.01em] text-linen shadow-[0_14px_34px_-14px_rgba(21,18,15,0.5)] transition-colors hover:bg-cognac sm:pl-6 sm:text-[13px]"
+                    className="group inline-flex items-center gap-3 rounded-full bg-linen py-1.5 pl-5 pr-1.5 text-[12.5px] font-medium tracking-[-0.01em] text-noir shadow-[0_14px_34px_-14px_rgba(21,18,15,0.5)] transition-colors hover:bg-pure sm:pl-6 sm:text-[13px]"
                   >
                     <span>Explore the Collection</span>
                     <RustDotBadge tone="white" size="sm" />
@@ -231,7 +223,7 @@ export function HeroAtelier({ onAddToBag, onQuickView }: HeroAtelierProps) {
                   className="h-12 w-10 shrink-0 rounded-[10px] object-cover object-top"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-ink">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-ink">
                     Just Arrived · {formatPrice(featuredProduct.priceUsd)}
                   </p>
                   <p className="truncate text-xs font-semibold text-noir">
@@ -248,7 +240,7 @@ export function HeroAtelier({ onAddToBag, onQuickView }: HeroAtelierProps) {
                     )
                   }
                   aria-label={`Quick add ${featuredProduct.title} size M`}
-                  className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-noir px-3 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-linen"
+                  className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-noir px-3 font-mono text-[12px] font-medium uppercase tracking-[0.1em] text-linen"
                 >
                   <Plus className="h-3 w-3" aria-hidden="true" />
                   Add
@@ -264,7 +256,7 @@ export function HeroAtelier({ onAddToBag, onQuickView }: HeroAtelierProps) {
             <a
               key={link.href}
               href={link.href}
-              className="text-[10px] font-medium uppercase tracking-[0.16em] text-noir/75 underline decoration-noir/35 underline-offset-4 transition-colors hover:text-cognac hover:decoration-cognac sm:text-[10.5px]"
+              className="text-[12px] font-medium uppercase tracking-[0.16em] text-noir/75 underline decoration-noir/35 underline-offset-4 transition-colors hover:text-cognac hover:decoration-cognac sm:text-[12px]"
             >
               {link.label}
             </a>

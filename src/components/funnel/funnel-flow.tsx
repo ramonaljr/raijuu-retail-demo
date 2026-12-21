@@ -19,7 +19,6 @@ import {
   FUNNEL_TIME_SLOTS,
   LOOKBOOK_EDITS,
   buildSmsPreview,
-  buildWebhookPayload,
   formatUsd,
   scoreRetailLead,
   type CrmLead,
@@ -27,7 +26,8 @@ import {
   type RetailLeadInput,
   type ScoredRetailLead,
 } from "@/lib/kaeva-data";
-import { AutomationTrace } from "@/components/funnel/automation-trace";
+import { NextSteps } from "@/components/crm/next-steps";
+import { CRM_LOOK } from "@/components/funnel/crm-dashboard";
 
 interface FunnelFlowProps {
   onLeadCreated: (lead: CrmLead) => void;
@@ -106,7 +106,9 @@ export function FunnelFlow({
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!input.name.trim() || !input.email.trim() || !input.phone.trim()) {
-      setError("Please enter name, email, and phone — or tap Prefill sample shopper.");
+      setError(
+        "Please enter name, email, and phone, or tap Prefill sample shopper.",
+      );
       return;
     }
 
@@ -131,7 +133,8 @@ export function FunnelFlow({
       cartValueUsd: scored.estimatedAovUsd,
       itemsSummary: `${edit.pieces.join(" + ")} (${input.size})`,
       size: input.size,
-      assignedStylist: scored.tier === "VIP Priority" ? "Freja Holm" : "Sora Takahashi",
+      assignedStylist:
+        scored.tier === "VIP Priority" ? "Freja Holm" : "Sora Takahashi",
       lastTouch: "Just now",
       isLiveSubmission: true,
       messages: [
@@ -174,7 +177,6 @@ export function FunnelFlow({
     const matchedEdit =
       LOOKBOOK_EDITS.find((e) => e.id === result.scored.recommendedEditId) ??
       LOOKBOOK_EDITS[0];
-    const webhookPayload = buildWebhookPayload(result.input, result.scored);
     const smsPreview = buildSmsPreview(result.input, result.scored);
 
     return (
@@ -184,7 +186,7 @@ export function FunnelFlow({
           initial={reduced ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="overflow-hidden rounded-[28px] border border-linen/12 bg-noir-card shadow-[0_32px_80px_-32px_rgba(0,0,0,0.72)]"
+          className="overflow-hidden rounded-[28px] border border-line bg-pure shadow-[0_32px_80px_-32px_rgba(0,0,0,0.72)]"
         >
           <div className="grid lg:grid-cols-12">
             {/* Editorial Capsule Photo */}
@@ -197,23 +199,24 @@ export function FunnelFlow({
                 className="object-cover object-top"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-noir via-noir/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-noir/10 lg:to-noir-card"
+                className="absolute inset-0 bg-gradient-to-t from-noir/85 via-noir/10 to-transparent"
                 aria-hidden="true"
               />
-              <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-linen/20 bg-noir/75 px-3.5 py-1.5 backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-rust-light" aria-hidden="true" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-linen">
+              <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-line bg-pure/90 px-3.5 py-1.5 backdrop-blur-md">
+                <span
+                  className="h-2 w-2 rounded-full bg-rust-light"
+                  aria-hidden="true"
+                />
+                <span className="text-[12px] text-noir">
                   Instant Capsule Match
                 </span>
               </div>
               <div className="absolute bottom-5 left-5 right-5 lg:right-10">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-rust-light">
-                  {matchedEdit.season}
-                </p>
-                <p className="mt-1 font-serif text-3xl text-linen sm:text-4xl">
+                <p className="text-[12px] text-linen">{matchedEdit.season}</p>
+                <p className="mt-1 font-medium tracking-[-0.035em] text-3xl text-linen sm:text-4xl">
                   {matchedEdit.title}
                 </p>
-                <p className="mt-1 text-xs text-linen/80">{matchedEdit.subtitle}</p>
+                <p className="mt-1 text-xs text-linen">{matchedEdit.subtitle}</p>
               </div>
             </div>
 
@@ -221,68 +224,67 @@ export function FunnelFlow({
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-rust/20 px-3.5 py-1 text-xs font-semibold text-rust-light">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-rust-soft px-3.5 py-1 text-xs font-semibold text-rust">
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                     {result.scored.tier} · Lead Score {result.scored.score}/100
                   </div>
-                  <span className="font-mono text-xs text-muted-inverse">
+                  <span className="text-xs text-muted-ink">
                     VIP Code:{" "}
-                    <strong className="text-linen">{result.scored.vipCode}</strong>
+                    <strong className="text-noir">
+                      {result.scored.vipCode}
+                    </strong>
                   </span>
                 </div>
 
-                <h2 className="mt-4 font-serif text-3xl leading-[1.08] tracking-[-0.015em] text-linen sm:text-[40px]">
+                <h2 className="mt-4 font-medium tracking-[-0.035em] text-3xl leading-[1.08] text-noir sm:text-[40px]">
                   Curated for{" "}
-                  <span className="italic text-rust-light">
+                  <span className="text-rust">
                     {result.input.name.split(" ")[0]}
                   </span>
                   .
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted-inverse">
-                  {result.scored.routeAction}. Your contact card is now live inside
-                  the Retail GHL CRM pipeline with an automated recovery SMS queued.
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-ink">
+                  {result.scored.routeAction}. Your card is now in the Retail
+                  CRM pipeline.
                 </p>
 
                 {/* Metrics Row */}
                 <div className="mt-5 grid grid-cols-3 gap-3">
-                  <div className="rounded-2xl border border-linen/10 bg-noir-elevated p-3.5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
-                      Est. AOV
-                    </p>
-                    <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-linen">
+                  <div className="rounded-2xl border border-line bg-canvas p-3.5">
+                    <p className="text-[12px] text-muted-ink">Bag value</p>
+                    <p className="mt-1 text-lg font-semibold tabular-nums text-noir">
                       {formatUsd(result.scored.estimatedAovUsd)}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-linen/10 bg-noir-elevated p-3.5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
-                      Size
-                    </p>
-                    <p className="mt-1 font-mono text-lg font-semibold text-linen">
+                  <div className="rounded-2xl border border-line bg-canvas p-3.5">
+                    <p className="text-[12px] text-muted-ink">Size</p>
+                    <p className="mt-1 text-lg font-semibold text-noir">
                       {result.input.size}
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-linen/10 bg-noir-elevated p-3.5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
-                      Edit Total
-                    </p>
-                    <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-rust-light">
+                  <div className="rounded-2xl border border-line bg-canvas p-3.5">
+                    <p className="text-[12px] text-muted-ink">Edit Total</p>
+                    <p className="mt-1 text-lg font-semibold tabular-nums text-rust">
                       {formatUsd(matchedEdit.totalUsd)}
                     </p>
                   </div>
                 </div>
 
                 {/* Curated Pieces */}
-                <div className="mt-5 rounded-2xl border border-linen/10 bg-noir/60 p-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-inverse">
+                <div className="mt-5 rounded-2xl border border-line bg-canvas p-4">
+                  <p className="text-[12px] text-muted-ink">
                     Paired Pieces Reserved (24h Hold)
                   </p>
                   <ul className="mt-2.5 flex flex-wrap gap-2">
                     {matchedEdit.pieces.map((piece) => (
                       <li
                         key={piece}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-linen/14 bg-noir-elevated px-3 py-1 text-xs text-linen"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1 text-xs text-noir"
                       >
-                        <Check className="h-3.5 w-3.5 text-rust-light" aria-hidden="true" />
+                        <Check
+                          className="h-3.5 w-3.5 text-rust"
+                          aria-hidden="true"
+                        />
                         {piece}
                       </li>
                     ))}
@@ -291,8 +293,11 @@ export function FunnelFlow({
 
                 {/* 1:1 Virtual Styling Slot Picker */}
                 <div className="mt-5">
-                  <div className="flex items-center gap-2 text-xs font-medium text-linen">
-                    <Calendar className="h-3.5 w-3.5 text-rust-light" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-noir">
+                    <Calendar
+                      className="h-3.5 w-3.5 text-rust"
+                      aria-hidden="true"
+                    />
                     Optional: Reserve a 20-min 1:1 Virtual Styling Fitting
                   </div>
                   <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -303,10 +308,10 @@ export function FunnelFlow({
                           key={slot}
                           type="button"
                           onClick={() => handleBookSlot(slot)}
-                          className={`rounded-xl border px-3 py-2.5 text-left font-mono text-[11px] transition-colors ${
+                          className={`rounded-xl border px-3 py-2.5 text-left text-[12px] transition-colors ${
                             active
                               ? "border-rust bg-rust text-linen font-semibold"
-                              : "border-linen/14 bg-noir-elevated text-linen/80 hover:border-rust-light/60 hover:text-linen"
+                              : "border-line bg-canvas text-noir hover:border-rust-light/60 hover:text-noir"
                           }`}
                         >
                           {active ? "✓ Held: " : ""}
@@ -316,28 +321,29 @@ export function FunnelFlow({
                     })}
                   </div>
                   {selectedSlot ? (
-                    <p className="mt-2 text-xs text-rust-light">
-                      Virtual fitting synced live to {result.input.name}&apos;s CRM thread ({selectedSlot}).
+                    <p className="mt-2 text-xs text-rust">
+                      Virtual fitting booked for {selectedSlot}. It shows in the
+                      CRM.
                     </p>
                   ) : null}
                 </div>
               </div>
 
               {/* Actions */}
-              <div className="mt-7 flex flex-col gap-3 border-t border-linen/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-7 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="button"
                   onClick={handleRestart}
-                  className="text-xs font-medium text-muted-inverse underline underline-offset-4 transition-colors hover:text-linen"
+                  className="text-xs font-medium text-muted-ink underline underline-offset-4 transition-colors hover:text-noir"
                 >
                   Retake styling quiz
                 </button>
                 <button
                   type="button"
                   onClick={() => onInspectInCrm(result.leadId)}
-                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-linen px-6 py-3 text-sm font-semibold text-noir transition-colors hover:bg-sand"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-noir px-6 py-3 text-sm font-semibold text-linen transition-colors hover:bg-noir-elevated"
                 >
-                  Inspect in GHL CRM →
+                  See it in the CRM →
                   <span
                     className="h-2.5 w-2.5 rounded-full bg-rust"
                     aria-hidden="true"
@@ -348,11 +354,10 @@ export function FunnelFlow({
           </div>
         </motion.div>
 
-        <AutomationTrace
-          payload={webhookPayload}
-          smsText={smsPreview}
-          contactName={result.input.name}
-          contactPhone={result.input.phone}
+        <NextSteps
+          {...CRM_LOOK}
+          name={result.input.name.split(" ")[0]}
+          message={smsPreview}
         />
       </div>
     );
@@ -362,7 +367,7 @@ export function FunnelFlow({
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Main 4-Step Qualifier Card */}
       <div className="lg:col-span-8">
-        <div className="rounded-[28px] border border-linen/12 bg-noir-card p-6 shadow-[0_32px_80px_-36px_rgba(0,0,0,0.75)] sm:p-8">
+        <div className="rounded-[28px] border border-line bg-pure p-6 shadow-[0_32px_80px_-36px_rgba(0,0,0,0.75)] sm:p-8">
           {/* Progress Header */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
@@ -375,12 +380,12 @@ export function FunnelFlow({
                     type="button"
                     onClick={() => idx <= step && setStep(idx)}
                     disabled={idx > step}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] transition-colors ${
                       isActive
                         ? "bg-rust text-linen"
                         : isDone
-                          ? "bg-linen/12 text-linen hover:bg-linen/20"
-                          : "bg-linen/5 text-muted-inverse/60"
+                          ? "bg-sand text-noir hover:bg-sand"
+                          : "bg-sand text-muted-ink"
                     }`}
                   >
                     <span>0{idx + 1}</span>
@@ -389,12 +394,12 @@ export function FunnelFlow({
                 );
               })}
             </div>
-            <span className="font-mono text-[11px] text-muted-inverse">
+            <span className="text-[12px] text-muted-ink">
               Step {step + 1} of {STEPS.length}
             </span>
           </div>
 
-          <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-linen/10">
+          <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-sand">
             <motion.div
               className="h-full rounded-full bg-rust"
               initial={false}
@@ -413,15 +418,16 @@ export function FunnelFlow({
                   exit={reduced ? undefined : { opacity: 0, x: -12 }}
                   transition={{ duration: 0.24 }}
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-rust-light">
+                  <p className="text-[12px] text-rust">
                     01 · Silhouette Preference
                   </p>
-                  <h2 className="mt-2 font-serif text-3xl leading-tight text-linen sm:text-4xl">
+                  <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
                     Which direction fits your{" "}
-                    <span className="italic text-rust-light">daily</span> wardrobe?
+                    <span className="text-rust">daily</span> wardrobe?
                   </h2>
-                  <p className="mt-2 text-sm text-muted-inverse">
-                    Select the capsule anchor you reach for most across the season.
+                  <p className="mt-2 text-sm text-muted-ink">
+                    Select the capsule anchor you reach for most across the
+                    season.
                   </p>
 
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -432,31 +438,34 @@ export function FunnelFlow({
                           key={option.id}
                           type="button"
                           onClick={() =>
-                            setInput((prev) => ({ ...prev, styleId: option.id }))
+                            setInput((prev) => ({
+                              ...prev,
+                              styleId: option.id,
+                            }))
                           }
                           className={`group rounded-2xl border p-4 text-left transition-all ${
                             active
-                              ? "border-rust bg-rust/18 shadow-[0_0_0_1px_rgba(185,74,34,0.4)]"
-                              : "border-linen/12 bg-noir-elevated hover:border-linen/30"
+                              ? "border-rust bg-rust-soft shadow-[0_0_0_1px_rgba(185,74,34,0.4)]"
+                              : "border-line bg-canvas hover:border-line"
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <span className="text-sm font-semibold text-linen">
+                            <span className="text-sm font-semibold text-noir">
                               {option.label}
                             </span>
                             {option.tag ? (
                               <span
-                                className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] ${
+                                className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] ${
                                   active
                                     ? "bg-rust text-linen"
-                                    : "bg-linen/10 text-muted-inverse"
+                                    : "bg-sand text-muted-ink"
                                 }`}
                               >
                                 {option.tag}
                               </span>
                             ) : null}
                           </div>
-                          <p className="mt-1.5 text-xs leading-relaxed text-muted-inverse">
+                          <p className="mt-1.5 text-xs leading-relaxed text-muted-ink">
                             {option.sublabel}
                           </p>
                         </button>
@@ -474,15 +483,16 @@ export function FunnelFlow({
                   exit={reduced ? undefined : { opacity: 0, x: -12 }}
                   transition={{ duration: 0.24 }}
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-rust-light">
+                  <p className="text-[12px] text-rust">
                     02 · Fabrics &amp; Palette
                   </p>
-                  <h2 className="mt-2 font-serif text-3xl leading-tight text-linen sm:text-4xl">
+                  <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
                     Which textures speak{" "}
-                    <span className="italic text-rust-light">quietly</span> to you?
+                    <span className="text-rust">quietly</span> to you?
                   </h2>
-                  <p className="mt-2 text-sm text-muted-inverse">
-                    Our European mills weave in small numbered runs by seasonal tone.
+                  <p className="mt-2 text-sm text-muted-ink">
+                    Our European mills weave in small numbered runs by seasonal
+                    tone.
                   </p>
 
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -493,31 +503,34 @@ export function FunnelFlow({
                           key={option.id}
                           type="button"
                           onClick={() =>
-                            setInput((prev) => ({ ...prev, fabricId: option.id }))
+                            setInput((prev) => ({
+                              ...prev,
+                              fabricId: option.id,
+                            }))
                           }
                           className={`rounded-2xl border p-4 text-left transition-all ${
                             active
-                              ? "border-rust bg-rust/18 shadow-[0_0_0_1px_rgba(185,74,34,0.4)]"
-                              : "border-linen/12 bg-noir-elevated hover:border-linen/30"
+                              ? "border-rust bg-rust-soft shadow-[0_0_0_1px_rgba(185,74,34,0.4)]"
+                              : "border-line bg-canvas hover:border-line"
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <span className="text-sm font-semibold text-linen">
+                            <span className="text-sm font-semibold text-noir">
                               {option.label}
                             </span>
                             {option.tag ? (
                               <span
-                                className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] ${
+                                className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] ${
                                   active
                                     ? "bg-rust text-linen"
-                                    : "bg-linen/10 text-muted-inverse"
+                                    : "bg-sand text-muted-ink"
                                 }`}
                               >
                                 {option.tag}
                               </span>
                             ) : null}
                           </div>
-                          <p className="mt-1.5 text-xs leading-relaxed text-muted-inverse">
+                          <p className="mt-1.5 text-xs leading-relaxed text-muted-ink">
                             {option.sublabel}
                           </p>
                         </button>
@@ -535,15 +548,16 @@ export function FunnelFlow({
                   exit={reduced ? undefined : { opacity: 0, x: -12 }}
                   transition={{ duration: 0.24 }}
                 >
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-rust-light">
+                  <p className="text-[12px] text-rust">
                     03 · Wardrobe Budget Tier
                   </p>
-                  <h2 className="mt-2 font-serif text-3xl leading-tight text-linen sm:text-4xl">
+                  <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
                     Plan your seasonal{" "}
-                    <span className="italic text-rust-light">investment</span>.
+                    <span className="text-rust">investment</span>.
                   </h2>
-                  <p className="mt-2 text-sm text-muted-inverse">
-                    Unlocks matching early-access codes and stylist assignment inside GHL.
+                  <p className="mt-2 text-sm text-muted-ink">
+                    Unlocks matching early-access codes and stylist assignment
+                    inside the CRM.
                   </p>
 
                   <div className="mt-6 space-y-3">
@@ -554,28 +568,31 @@ export function FunnelFlow({
                           key={option.id}
                           type="button"
                           onClick={() =>
-                            setInput((prev) => ({ ...prev, budgetId: option.id }))
+                            setInput((prev) => ({
+                              ...prev,
+                              budgetId: option.id,
+                            }))
                           }
                           className={`flex w-full items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all ${
                             active
-                              ? "border-rust bg-rust/18 shadow-[0_0_0_1px_rgba(185,74,34,0.4)]"
-                              : "border-linen/12 bg-noir-elevated hover:border-linen/30"
+                              ? "border-rust bg-rust-soft shadow-[0_0_0_1px_rgba(185,74,34,0.4)]"
+                              : "border-line bg-canvas hover:border-line"
                           }`}
                         >
                           <div>
-                            <span className="font-mono text-base font-semibold text-linen">
+                            <span className="text-base font-semibold text-noir">
                               {option.label}
                             </span>
-                            <p className="mt-1 text-xs text-muted-inverse">
+                            <p className="mt-1 text-xs text-muted-ink">
                               {option.sublabel}
                             </p>
                           </div>
                           {option.tag ? (
                             <span
-                              className={`shrink-0 rounded-full px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] ${
+                              className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] ${
                                 active
                                   ? "bg-rust text-linen"
-                                  : "bg-linen/10 text-muted-inverse"
+                                  : "bg-sand text-muted-ink"
                               }`}
                             >
                               {option.tag}
@@ -588,7 +605,7 @@ export function FunnelFlow({
 
                   {/* Optional fit nuance */}
                   <div className="mt-6">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-inverse">
+                    <p className="text-[12px] text-muted-ink">
                       Preferred Shoulder &amp; Drape
                     </p>
                     <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
@@ -603,12 +620,12 @@ export function FunnelFlow({
                             }
                             className={`rounded-xl border px-3 py-2.5 text-left transition-colors ${
                               active
-                                ? "border-rust bg-rust/18 text-linen"
-                                : "border-linen/12 bg-noir/50 text-muted-inverse hover:border-linen/28 hover:text-linen"
+                                ? "border-rust bg-rust-soft text-noir"
+                                : "border-line bg-canvas text-muted-ink hover:border-line hover:text-noir"
                             }`}
                           >
                             <p className="text-xs font-semibold">{fit.label}</p>
-                            <p className="mt-0.5 text-[11px] leading-snug opacity-80">
+                            <p className="mt-0.5 text-[12px] leading-snug">
                               {fit.sublabel}
                             </p>
                           </button>
@@ -629,34 +646,35 @@ export function FunnelFlow({
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-rust-light">
+                      <p className="text-[12px] text-rust">
                         04 · Contact &amp; Size
                       </p>
-                      <h2 className="mt-2 font-serif text-3xl leading-tight text-linen sm:text-4xl">
+                      <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
                         Where should we send your{" "}
-                        <span className="italic text-rust-light">capsule</span>?
+                        <span className="text-rust">capsule</span>?
                       </h2>
                     </div>
 
                     <button
                       type="button"
                       onClick={handlePrefill}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-rust-light/50 bg-rust/18 px-3.5 py-2 text-xs font-semibold text-rust-light transition-colors hover:bg-rust hover:text-linen"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-rust-light/50 bg-rust-soft px-3.5 py-2 text-xs font-semibold text-rust transition-colors hover:bg-rust hover:text-linen"
                     >
                       <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
                       Prefill sample shopper
                     </button>
                   </div>
 
-                  <p className="mt-2 text-sm text-muted-inverse">
-                    Instant demo submission — pushes a live lead card to the Retail GHL CRM tab.
+                  <p className="mt-2 text-sm text-muted-ink">
+                    This is a demo. Sending it adds a sample lead to the Retail
+                    CRM tab.
                   </p>
 
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="quiz-name"
-                        className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-inverse"
+                        className="mb-1.5 block text-[12px] text-muted-ink"
                       >
                         Full Name
                       </label>
@@ -665,16 +683,19 @@ export function FunnelFlow({
                         type="text"
                         value={input.name}
                         onChange={(e) =>
-                          setInput((prev) => ({ ...prev, name: e.target.value }))
+                          setInput((prev) => ({
+                            ...prev,
+                            name: e.target.value,
+                          }))
                         }
                         placeholder="Sophia Lindstrom"
-                        className="w-full rounded-xl border border-linen/15 bg-noir-elevated px-4 py-3 text-sm text-linen placeholder:text-muted-inverse/50 outline-none transition-colors focus:border-rust-light"
+                        className="w-full rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-noir placeholder:text-muted-ink outline-none transition-colors focus:border-rust-light"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="quiz-phone"
-                        className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-inverse"
+                        className="mb-1.5 block text-[12px] text-muted-ink"
                       >
                         Mobile (for VIP SMS)
                       </label>
@@ -683,16 +704,19 @@ export function FunnelFlow({
                         type="tel"
                         value={input.phone}
                         onChange={(e) =>
-                          setInput((prev) => ({ ...prev, phone: e.target.value }))
+                          setInput((prev) => ({
+                            ...prev,
+                            phone: e.target.value,
+                          }))
                         }
                         placeholder="(212) 555-0192"
-                        className="w-full rounded-xl border border-linen/15 bg-noir-elevated px-4 py-3 text-sm text-linen placeholder:text-muted-inverse/50 outline-none transition-colors focus:border-rust-light"
+                        className="w-full rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-noir placeholder:text-muted-ink outline-none transition-colors focus:border-rust-light"
                       />
                     </div>
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="quiz-email"
-                        className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-inverse"
+                        className="mb-1.5 block text-[12px] text-muted-ink"
                       >
                         Email Address
                       </label>
@@ -701,14 +725,17 @@ export function FunnelFlow({
                         type="email"
                         value={input.email}
                         onChange={(e) =>
-                          setInput((prev) => ({ ...prev, email: e.target.value }))
+                          setInput((prev) => ({
+                            ...prev,
+                            email: e.target.value,
+                          }))
                         }
                         placeholder="sophia@example.com"
-                        className="w-full rounded-xl border border-linen/15 bg-noir-elevated px-4 py-3 text-sm text-linen placeholder:text-muted-inverse/50 outline-none transition-colors focus:border-rust-light"
+                        className="w-full rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-noir placeholder:text-muted-ink outline-none transition-colors focus:border-rust-light"
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-inverse">
+                      <span className="mb-2 block text-[12px] text-muted-ink">
                         Usual Garment Size
                       </span>
                       <div className="flex flex-wrap gap-2">
@@ -721,10 +748,10 @@ export function FunnelFlow({
                               onClick={() =>
                                 setInput((prev) => ({ ...prev, size: sz }))
                               }
-                              className={`min-w-[52px] rounded-full border px-4 py-2 font-mono text-xs font-semibold transition-colors ${
+                              className={`min-w-[52px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                                 active
                                   ? "border-rust bg-rust text-linen"
-                                  : "border-linen/14 bg-noir-elevated text-linen/80 hover:border-linen/35"
+                                  : "border-line bg-canvas text-noir hover:border-line"
                               }`}
                             >
                               {sz}
@@ -738,7 +765,7 @@ export function FunnelFlow({
                   {error ? (
                     <p
                       role="alert"
-                      className="mt-4 rounded-xl border border-rust/50 bg-rust/15 px-3.5 py-2.5 text-xs text-rust-light"
+                      className="mt-4 rounded-xl border border-rust/50 bg-rust-soft px-3.5 py-2.5 text-xs text-rust"
                     >
                       {error}
                     </p>
@@ -748,12 +775,12 @@ export function FunnelFlow({
             </AnimatePresence>
 
             {/* Footer Navigation */}
-            <div className="mt-8 flex items-center justify-between gap-3 border-t border-linen/10 pt-5">
+            <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-5">
               <button
                 type="button"
                 onClick={() => setStep((s) => Math.max(0, s - 1))}
                 disabled={step === 0}
-                className="inline-flex items-center gap-1.5 rounded-full border border-linen/14 px-4 py-2.5 text-xs font-medium text-linen/80 transition-colors hover:border-linen/35 hover:text-linen disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2.5 text-xs font-medium text-noir transition-colors hover:border-line hover:text-noir disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Back
@@ -762,8 +789,10 @@ export function FunnelFlow({
               {step < STEPS.length - 1 ? (
                 <button
                   type="button"
-                  onClick={() => setStep((s) => Math.min(STEPS.length - 1, s + 1))}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-linen px-6 py-2.5 text-sm font-semibold text-noir transition-colors hover:bg-sand"
+                  onClick={() =>
+                    setStep((s) => Math.min(STEPS.length - 1, s + 1))
+                  }
+                  className="inline-flex items-center gap-2.5 rounded-full bg-noir px-6 py-2.5 text-sm font-semibold text-linen transition-colors hover:bg-noir-elevated"
                 >
                   Continue
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -788,54 +817,48 @@ export function FunnelFlow({
       {/* Live Preview Sidebar */}
       <aside className="lg:col-span-4">
         <div className="sticky top-24 space-y-4">
-          <div className="rounded-[24px] border border-linen/12 bg-noir-card p-5">
+          <div className="rounded-[24px] border border-line bg-pure p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-rust-light">
-                Live Scoring Engine
-              </span>
-              <span className="rounded-full bg-rust/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-rust-light">
+              <span className="text-[12px] text-rust">Your match</span>
+              <span className="rounded-full bg-rust-soft px-2.5 py-0.5 text-[12px] font-semibold text-rust">
                 {liveScore.tier}
               </span>
             </div>
 
             <div className="mt-4 flex items-end justify-between">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
+                <p className="text-[12px] text-muted-ink">
                   Predicted VIP Score
                 </p>
-                <p className="mt-1 font-serif text-5xl leading-none text-linen tabular-nums">
+                <p className="mt-1 font-medium tracking-[-0.035em] text-5xl leading-none text-noir tabular-nums">
                   {liveScore.score}
-                  <span className="ml-1 font-mono text-sm text-muted-inverse">
-                    /100
-                  </span>
+                  <span className="ml-1 text-sm text-muted-ink">/100</span>
                 </p>
               </div>
               <div className="text-right">
-                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
-                  Est. AOV
-                </p>
-                <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-rust-light">
+                <p className="text-[12px] text-muted-ink">Bag value</p>
+                <p className="mt-1 text-lg font-semibold tabular-nums text-rust">
                   {formatUsd(liveScore.estimatedAovUsd)}
                 </p>
               </div>
             </div>
 
-            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-linen/10">
+            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-rust to-rust-light transition-all duration-300"
                 style={{ width: `${liveScore.score}%` }}
               />
             </div>
 
-            <div className="mt-5 border-t border-linen/10 pt-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-inverse">
+            <div className="mt-5 border-t border-line pt-4">
+              <p className="text-[12px] text-muted-ink">
                 Matched Capsule Preview
               </p>
               <ul className="mt-2.5 space-y-1.5">
                 {liveScore.recommendedPieces.map((piece) => (
                   <li
                     key={piece}
-                    className="flex items-center gap-2 text-xs text-linen/90"
+                    className="flex items-center gap-2 text-xs text-noir"
                   >
                     <span
                       className="h-1.5 w-1.5 shrink-0 rounded-full bg-rust-light"
@@ -847,23 +870,19 @@ export function FunnelFlow({
               </ul>
             </div>
 
-            <div className="mt-4 rounded-xl border border-linen/10 bg-noir-elevated p-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-inverse">
-                Auto-Route Action
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-linen/85">
+            <div className="mt-4 rounded-xl border border-line bg-canvas p-3">
+              <p className="text-[12px] text-muted-ink">Auto-Route Action</p>
+              <p className="mt-1 text-xs leading-relaxed text-noir">
                 {liveScore.routeAction}
               </p>
             </div>
           </div>
 
-          <div className="rounded-[24px] border border-linen/10 bg-noir/70 p-5 text-xs leading-relaxed text-muted-inverse">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-linen">
-              Why quizzes convert 2.8× faster
-            </p>
+          <div className="rounded-[24px] border border-line bg-canvas p-5 text-xs leading-relaxed text-muted-ink">
+            <p className="text-[12px] text-noir">Why ask these questions</p>
             <p className="mt-2">
-              Every answer enriches the GoHighLevel contact record so abandoned-cart
-              SMS messages reference the shopper&apos;s exact size, wool vs. linen
+              Every answer enriches the contact record so abandoned-cart SMS
+              messages reference the shopper&apos;s exact size, wool vs. linen
               preference, and reserved early-access code.
             </p>
           </div>

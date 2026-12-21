@@ -108,7 +108,7 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
                   key={link.id}
                   href={link.href}
                   onClick={() => setActiveId(link.id)}
-                  className={`relative whitespace-nowrap py-2 text-[10.5px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                  className={`relative whitespace-nowrap py-2 text-[12px] font-medium uppercase tracking-[0.16em] transition-colors ${
                     isActive
                       ? "text-noir"
                       : "text-noir/65 hover:text-noir"
@@ -135,7 +135,7 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
                 bagCount === 1 ? "item" : "items"
               }`}
               data-testid="open-bag-button"
-              className="group inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full py-1.5 text-[10.5px] font-medium uppercase tracking-[0.16em] text-noir transition-colors hover:text-cognac focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cognac"
+              className="group inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full py-1.5 text-[12px] font-medium uppercase tracking-[0.16em] text-noir transition-colors hover:text-cognac focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cognac"
             >
               <span>
                 BAG{" "}
@@ -234,7 +234,7 @@ export function PremiumNav({ bagCount, onOpenBag }: PremiumNavProps) {
                           .toLowerCase()
                           .replace(/\b\w/g, (c) => c.toUpperCase())}
                       </span>
-                      <span className="font-mono text-[11px] text-muted-ink">
+                      <span className="font-mono text-[12px] text-muted-ink">
                         0{idx + 1}
                       </span>
                     </a>

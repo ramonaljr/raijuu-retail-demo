@@ -56,7 +56,7 @@ export function BasicContactForm() {
         <div>
           <label
             htmlFor="basic-kaeva-name"
-            className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-noir"
+            className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.14em] text-noir"
           >
             Full name
           </label>
@@ -73,7 +73,7 @@ export function BasicContactForm() {
         <div>
           <label
             htmlFor="basic-kaeva-email"
-            className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-noir"
+            className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.14em] text-noir"
           >
             Email address
           </label>
@@ -93,7 +93,7 @@ export function BasicContactForm() {
         <div>
           <label
             htmlFor="basic-kaeva-interest"
-            className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-noir"
+            className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.14em] text-noir"
           >
             Inquiry type
           </label>
@@ -112,7 +112,7 @@ export function BasicContactForm() {
         <div>
           <label
             htmlFor="basic-kaeva-showroom"
-            className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-noir"
+            className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.14em] text-noir"
           >
             Preferred showroom
           </label>
@@ -132,7 +132,7 @@ export function BasicContactForm() {
       <div>
         <label
           htmlFor="basic-kaeva-notes"
-          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-noir"
+          className="mb-1.5 block font-mono text-[12px] uppercase tracking-[0.14em] text-noir"
         >
           Message (optional)
         </label>
@@ -157,7 +157,7 @@ export function BasicContactForm() {
         <ArrowRight className="sr-only" aria-hidden="true" />
       </button>
 
-      <p className="font-mono text-[11px] text-muted-ink">
+      <p className="font-mono text-[12px] text-muted-ink">
         Static brochure demo form · No real inquiry is transmitted.
       </p>
     </form>

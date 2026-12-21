@@ -90,7 +90,7 @@ export function PhilosophyFinale({ onSelectCollection }: PhilosophyFinaleProps) 
                     <p className="text-[12px] font-semibold leading-tight text-noir">
                       Considered by design
                     </p>
-                    <p className="mt-0.5 text-[10.5px] leading-tight text-muted-ink">
+                    <p className="mt-0.5 text-[12px] leading-tight text-muted-ink">
                       Refined silhouettes · Everyday versatility
                     </p>
                   </div>
@@ -176,7 +176,7 @@ export function PhilosophyFinale({ onSelectCollection }: PhilosophyFinaleProps) 
                     key={tag.label}
                     type="button"
                     onClick={() => handleTagClick(tag.slug)}
-                    className="cursor-pointer rounded-full border border-pure/25 bg-pure/10 px-3.5 py-1.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.14em] text-pure/92 transition-colors hover:border-pure/55 hover:bg-pure/20 sm:text-[10px]"
+                    className="cursor-pointer rounded-full border border-pure/25 bg-pure/10 px-3.5 py-1.5 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-pure/92 transition-colors hover:border-pure/55 hover:bg-pure/20 sm:text-[12px]"
                   >
                     {tag.label}
                   </button>
@@ -232,7 +232,7 @@ export function PhilosophyFinale({ onSelectCollection }: PhilosophyFinaleProps) 
                 key={item.id}
                 className="flex min-h-[210px] flex-col justify-between rounded-[20px] border border-line bg-pure p-6 transition-colors duration-300 hover:border-line-strong sm:min-h-[228px] sm:p-7"
               >
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] font-medium tracking-[0.14em] text-muted-ink">
+                <span className="inline-flex items-center gap-2 font-mono text-[12px] font-medium tracking-[0.14em] text-muted-ink">
                   <span
                     aria-hidden="true"
                     className="h-1.5 w-1.5 rounded-full bg-cognac"
@@ -317,7 +317,7 @@ export function PhilosophyFinale({ onSelectCollection }: PhilosophyFinaleProps) 
               </form>
             )}
 
-            <p className="mx-auto mt-4 max-w-xs text-[10.5px] leading-relaxed text-muted-ink/80">
+            <p className="mx-auto mt-4 max-w-xs text-[12px] leading-relaxed text-muted-ink/80">
               By subscribing, you agree to receive occasional updates from KAEVA.
               You can unsubscribe at any time.
             </p>

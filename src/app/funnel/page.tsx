@@ -24,12 +24,12 @@ export default function FunnelPage() {
               className="hidden h-4 w-px bg-linen/18 md:block"
               aria-hidden="true"
             />
-            <span className="hidden items-center gap-1.5 rounded-full border border-rust/40 bg-rust/16 px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-rust-light md:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-rust/40 bg-rust/16 px-3 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-rust-light md:inline-flex">
               <span
                 className="h-1.5 w-1.5 rounded-full bg-rust-light"
                 aria-hidden="true"
               />
-              Funnel + Retail GHL CRM Demo
+              Funnel + Retail CRM Demo
             </span>
           </div>
 
@@ -43,7 +43,7 @@ export default function FunnelPage() {
             </Link>
             <a
               href={BRAND.phoneHref}
-              className="inline-flex items-center gap-2 rounded-full bg-linen px-3.5 py-1.5 font-mono text-[11px] font-semibold tabular-nums text-noir transition-colors hover:bg-sand"
+              className="inline-flex items-center gap-2 rounded-full bg-linen px-3.5 py-1.5 font-mono text-[12px] font-semibold tabular-nums text-noir transition-colors hover:bg-sand"
             >
               <Phone className="h-3 w-3 text-rust" aria-hidden="true" />
               {BRAND.phone}
