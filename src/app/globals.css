@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* DRAÉVA-Inspired Kaeva Atelier Quiet-Luxury Palette */
+  --color-canvas: #f3efe9;
+  --color-linen: #f3efe9;
+  --color-sand: #e7e1d7;
+  --color-oatmeal: #e7e1d7;
+  --color-sand-deep: #dad2c5;
+  --color-pure: #ffffff;
+  --color-alabaster: #ffffff;
+  --color-line: #dfd8cc;
+  --color-line-strong: #cbc2b4;
+
+  --color-noir: #171411;
+  --color-noir-elevated: #25201b;
+  --color-noir-card: #1f1b17;
+  --color-noir-line: rgba(243, 239, 233, 0.14);
+
+  --color-rust: #b94a22;
+  --color-rust-hover: #9d3c19;
+  --color-rust-light: #d4653d;
+  --color-rust-soft: #f5e6df;
+  --color-rust-glow: rgba(185, 74, 34, 0.14);
+
+  --color-terracotta: #b94a22;
+  --color-terracotta-hover: #9d3c19;
+
+  --color-ink: #171411;
+  --color-muted-ink: #635b53;
+  --color-muted-inverse: #b7aea4;
+
+  /* Typography */
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-serif), "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f3efe9;
+    color: #171411;
+  }
+
+  body {
+    background-color: #f3efe9;
+    color: #171411;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #b94a22;
+    color: #f3efe9;
+  }
+}
+
+/* Subtle architectural grid texture for deep noir bands (CRM, Footer, closing cards) */
+.kaeva-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(243, 239, 233, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 239, 233, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Delicate weave dots for oatmeal sand editorial sections */
+.kaeva-dots-light {
+  background-image: radial-gradient(rgba(23, 20, 17, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Hide scrollbars cleanly on horizontal overflow strips while keeping scroll accessible */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
