@@ -1,16 +1,13 @@
 "use client";
 
 import { CrmShell } from "@/components/crm/crm-shell";
-import type { CrmConfig, CrmProps, MessageRole } from "@/components/crm/types";
+import { day } from "@/components/crm/store";
+import type { CrmConfig, CrmProps } from "@/components/crm/types";
 import {
   CRM_SIMULATED_LEADS,
   CRM_STAGES,
   type CrmLead,
-  type CrmStageId,
 } from "@/lib/kaeva-data";
-
-const newId = (id: string) =>
-  `${id}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
 const ODDS = [0.1, 0.35, 0.65, 0.85];
 
@@ -82,6 +79,153 @@ const CONFIG: CrmConfig<CrmLead> = {
       reply: (d) => "Yes. Unworn pieces can come back within 30 days.",
     },
   ],
+  fields: [
+    {
+      id: "size",
+      label: "Size",
+      type: "choice",
+      options: ["XS", "S", "M", "L", "XL"],
+    },
+    { id: "city", label: "City", type: "text" },
+    {
+      id: "fit",
+      label: "Fit",
+      type: "choice",
+      options: ["Close", "Regular", "Relaxed"],
+    },
+    { id: "colors", label: "Favorite colors", type: "text" },
+    { id: "birthday", label: "Birthday", type: "date" },
+    { id: "texts", label: "Wants drop alerts", type: "yesno" },
+  ],
+  objects: [
+    {
+      id: "orders",
+      label: "Orders",
+      single: "Order",
+      fields: [
+        { id: "name", label: "Order", type: "text" },
+        {
+          id: "status",
+          label: "Status",
+          type: "choice",
+          options: ["Paid", "Packing", "Shipped", "Delivered", "Returned"],
+        },
+        { id: "items", label: "Items", type: "text" },
+        { id: "total", label: "Total", type: "money" },
+        { id: "tracking", label: "Tracking number", type: "text" },
+        { id: "date", label: "Ordered on", type: "date" },
+      ],
+    },
+    {
+      id: "waitlist",
+      label: "Waitlist",
+      single: "Waitlist item",
+      fields: [
+        { id: "name", label: "Piece", type: "text" },
+        {
+          id: "status",
+          label: "Status",
+          type: "choice",
+          options: ["Waiting", "Back in stock", "Bought"],
+        },
+        {
+          id: "size",
+          label: "Size",
+          type: "choice",
+          options: ["XS", "S", "M", "L", "XL"],
+        },
+        { id: "price", label: "Price", type: "money" },
+        { id: "restock", label: "Restock date", type: "date" },
+      ],
+    },
+  ],
+  records: () => [
+    {
+      object: "orders",
+      person: "Julian Park",
+      values: {
+        name: "KV-1042",
+        status: "Packing",
+        items: "Wool coat, merino knit, oversized shirt",
+        total: 840,
+        date: day(0),
+      },
+    },
+    {
+      object: "orders",
+      person: "Ingrid Nissen",
+      values: {
+        name: "KV-1031",
+        status: "Shipped",
+        items: "Full tailoring set",
+        total: 1380,
+        tracking: "1Z 88 204",
+        date: day(-3),
+      },
+    },
+    {
+      object: "orders",
+      person: "Amara Osei",
+      values: {
+        name: "KV-1018",
+        status: "Delivered",
+        items: "Sand blazer, silk midi, ribbed tank",
+        total: 965,
+        date: day(-9),
+      },
+    },
+    {
+      object: "waitlist",
+      person: "Maya Lindqvist",
+      values: {
+        name: "Wool Atelier Coat, black",
+        status: "Waiting",
+        size: "S",
+        price: 420,
+        restock: day(12),
+      },
+    },
+    {
+      object: "waitlist",
+      person: "Chloe Bernard",
+      values: {
+        name: "Double-Breasted Sand Blazer",
+        status: "Back in stock",
+        size: "S",
+        price: 380,
+        restock: day(-1),
+      },
+    },
+    {
+      object: "waitlist",
+      person: "Elena Morales",
+      values: {
+        name: "Pleated Linen Trouser",
+        status: "Waiting",
+        size: "M",
+        price: 190,
+        restock: day(16),
+      },
+    },
+  ],
+  rules: [
+    {
+      when: { type: "created" },
+      if: { field: "value", op: "more", value: "500" },
+      then: { type: "task", title: "Send {name} a styled look", days: 0 },
+    },
+    {
+      when: { type: "stage", stage: "order-placed" },
+      then: { type: "task", title: "Pack the order for {name}", days: 1 },
+    },
+    {
+      when: { type: "stage", stage: "repeat-collector" },
+      then: {
+        type: "message",
+        text: "Thank you, {name}. You now see new drops a day before everyone else.",
+      },
+    },
+  ],
   toDeal: (lead) => ({
     id: lead.id,
     name: lead.name,
@@ -96,10 +240,7 @@ const CONFIG: CrmConfig<CrmLead> = {
     age: lead.lastTouch,
     slot: lead.fittingSlot,
     live: lead.isLiveSubmission,
-    fields: [
-      { label: "Size", value: lead.size },
-      { label: "City", value: lead.city },
-    ],
+    values: { size: lead.size, city: lead.city },
     messages: lead.messages.map((m) => ({
       id: m.id,
       role:
@@ -113,20 +254,6 @@ const CONFIG: CrmConfig<CrmLead> = {
       text: m.text,
       time: m.time,
     })),
-  }),
-  move: (lead, stage) => ({ ...lead, stage: stage as CrmStageId }),
-  addMessage: (lead, role: MessageRole, text) => ({
-    ...lead,
-    messages: [
-      ...lead.messages,
-      {
-        id: `${newId(lead.id)}${role === "auto" ? "-auto" : ""}`,
-        sender:
-          role === "in" ? "shopper" : role === "system" ? "system" : "atelier",
-        text,
-        time: "Just now",
-      },
-    ],
   }),
   sample: (n, id) => ({
     ...CRM_SIMULATED_LEADS[n % CRM_SIMULATED_LEADS.length],
