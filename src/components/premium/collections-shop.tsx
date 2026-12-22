@@ -14,6 +14,7 @@ import {
   type GarmentSize,
   type Product,
 } from "@/lib/kaeva-data";
+import { ProductRail } from "@/components/premium/product-rail";
 import {
   EyebrowPill,
   RustDotBadge,
@@ -435,6 +436,11 @@ function QuickViewModal({
   );
 }
 
+const FILTERS: { value: "all" | CollectionSlug; label: string }[] = [
+  { value: "all", label: "Everything" },
+  ...COLLECTIONS.map((c) => ({ value: c.slug, label: c.title })),
+];
+
 interface CollectionsShopProps {
   activeCollection: "all" | CollectionSlug;
   onSelectCollection: (value: "all" | CollectionSlug) => void;
@@ -458,25 +464,22 @@ export function CollectionsShop({
 }: CollectionsShopProps) {
   const reducedMotion = useSafeReducedMotion();
   const collectionsRef = useRef<HTMLElement | null>(null);
-  const [showAllProducts, setShowAllProducts] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: collectionsRef,
     offset: ["start end", "end start"],
   });
 
-  const visibleProducts = useMemo(() => {
-    const filtered =
+  const visibleProducts = useMemo(
+    () =>
       activeCollection === "all"
         ? PRODUCTS
-        : PRODUCTS.filter((p) => p.collection === activeCollection);
-    if (activeCollection !== "all" || showAllProducts) return filtered;
-    return filtered.slice(0, 4);
-  }, [activeCollection, showAllProducts]);
+        : PRODUCTS.filter((p) => p.collection === activeCollection),
+    [activeCollection]
+  );
 
   const handleCollectionCardClick = (slug: CollectionSlug) => {
     onSelectCollection(slug);
-    setShowAllProducts(true);
     const shopEl = document.getElementById("new-arrivals");
     if (shopEl) {
       shopEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
@@ -485,7 +488,6 @@ export function CollectionsShop({
 
   const handleShowAllCollections = () => {
     onSelectCollection("all");
-    setShowAllProducts(true);
     const shopEl = document.getElementById("new-arrivals");
     if (shopEl) {
       shopEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
@@ -568,57 +570,49 @@ export function CollectionsShop({
                 intention, crafted with care, and made for the moments that
                 matter.
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (activeCollection !== "all") {
-                      onSelectCollection("all");
-                      setShowAllProducts(true);
-                    } else {
-                      setShowAllProducts((prev) => !prev);
-                    }
-                  }}
-                  className="group inline-flex cursor-pointer items-center gap-3 rounded-full border border-line-strong bg-pure py-1 pl-4 pr-1 text-[12px] font-medium tracking-[-0.01em] text-noir transition-colors hover:border-noir sm:pl-5"
-                >
-                  <span>
-                    {activeCollection !== "all"
-                      ? "View All New Arrivals"
-                      : showAllProducts
-                        ? "Show Curated 4"
-                        : "View All New Arrivals"}
-                  </span>
-                  <RustDotBadge tone="noir" size="sm" />
-                </button>
-
-                {activeCollection !== "all" ? (
-                  <button
-                    type="button"
-                    onClick={() => onSelectCollection("all")}
-                    className="cursor-pointer rounded-full bg-canvas px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.14em] text-cognac transition-colors hover:bg-sand"
-                  >
-                    Clear Filter ×
-                  </button>
-                ) : null}
+              <div
+                role="group"
+                aria-label="Filter new arrivals"
+                className="mt-6 flex flex-wrap gap-2"
+              >
+                {FILTERS.map((filter) => {
+                  const on = activeCollection === filter.value;
+                  return (
+                    <button
+                      key={filter.value}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => onSelectCollection(filter.value)}
+                      className={`cursor-pointer rounded-full border px-4 py-2 text-[13px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cognac ${
+                        on
+                          ? "border-noir bg-noir text-linen"
+                          : "border-line-strong text-noir hover:border-noir"
+                      }`}
+                    >
+                      {filter.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
 
-          {/* 4-Column Tall Lookbook Product Grid */}
-          <motion.div
-            layout={!reducedMotion}
-            className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-12"
-          >
-            {visibleProducts.map((product) => (
+        </div>
+
+        <ProductRail resetKey={activeCollection} label="New arrivals">
+          {visibleProducts.map((product) => (
+            <div
+              key={product.id}
+              className="w-[78vw] shrink-0 snap-start sm:w-[340px] lg:w-[380px]"
+            >
               <ProductCard
-                key={product.id}
                 product={product}
                 onAddToBag={onAddToBag}
                 onQuickView={onOpenQuickView}
               />
-            ))}
-          </motion.div>
-        </div>
+            </div>
+          ))}
+        </ProductRail>
       </section>
 
       <QuickViewModal
