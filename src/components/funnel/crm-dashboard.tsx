@@ -208,22 +208,72 @@ const CONFIG: CrmConfig<CrmLead> = {
       },
     },
   ],
+  companies: {
+    fields: [
+      { id: "terms", label: "Payment terms", type: "text" },
+      { id: "order", label: "Smallest order", type: "money" },
+    ],
+    records: () => [
+      {
+        name: "Lindqvist Interiors",
+        people: ["Maya Lindqvist"],
+        values: {
+          status: "Partner",
+          industry: "Interior design",
+          terms: "30 days",
+          order: 800,
+        },
+      },
+      {
+        name: "Hotel Solen",
+        people: ["Julian Park"],
+        values: {
+          status: "Active",
+          industry: "Hotel",
+          terms: "30 days",
+          order: 1500,
+        },
+      },
+      {
+        name: "Common Thread Store",
+        people: ["Ingrid Nissen", "Amara Osei"],
+        values: {
+          status: "Active",
+          industry: "Stockist",
+          terms: "50% up front",
+          order: 1200,
+        },
+      },
+      {
+        name: "Plum Street Gifts",
+        values: { status: "Prospect", industry: "Stockist" },
+      },
+    ],
+  },
   rules: [
     {
       when: { type: "created" },
       if: { field: "value", op: "more", value: "500" },
-      then: { type: "task", title: "Send {name} a styled look", days: 0 },
+      steps: [{ type: "task", title: "Send {name} a styled look", days: 0 }],
     },
     {
       when: { type: "stage", stage: "order-placed" },
-      then: { type: "task", title: "Pack the order for {name}", days: 1 },
+      steps: [{ type: "task", title: "Pack the order for {name}", days: 1 }],
     },
     {
       when: { type: "stage", stage: "repeat-collector" },
-      then: {
-        type: "message",
-        text: "Thank you, {name}. You now see new drops a day before everyone else.",
-      },
+      steps: [
+        {
+          type: "message",
+          text: "Thank you, {name}. You now see new drops a day before everyone else.",
+        },
+        { type: "wait", amount: 2, unit: "days" },
+        {
+          type: "check",
+          filter: { field: "stage", op: "is", value: "repeat-collector" },
+        },
+        { type: "task", title: "Pick a new drop to show {name}", days: 0 },
+      ],
     },
   ],
   toDeal: (lead) => ({
