@@ -456,7 +456,7 @@ export const FAQS: FaqItem[] = [
     id: "faq-demo",
     question: "Is this a live ecommerce store?",
     answer:
-      "No, Kaeva Atelier is a concept demonstration storefront illustrating catalog UX, slide-over shopping bag flows, abandoned-cart SMS recovery, and GoHighLevel retail CRM automation. No real charges or messages occur.",
+      "No, Kaeva Atelier is a concept demonstration storefront illustrating catalog UX, slide-over shopping bag flows, abandoned-cart SMS recovery, and retail CRM automation. No real charges or messages occur.",
   },
 ];
 
@@ -695,7 +695,7 @@ export function buildSmsPreview(input: RetailLeadInput, scored: ScoredRetailLead
 }
 
 /* -------------------------------------------------------------------------- */
-/*  CRM Dashboard Seed Data (Ecommerce / Retail GHL Pipeline)                 */
+/*  CRM Dashboard Seed Data (Ecommerce / Retail CRM Pipeline)                 */
 /* -------------------------------------------------------------------------- */
 
 export type CrmStageId =

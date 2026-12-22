@@ -277,7 +277,7 @@ export function StorefrontClient() {
                       Demo Checkout Complete
                     </h3>
                     <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-ink">
-                      In production, this event syncs straight to GoHighLevel
+                      In production, this event syncs straight to your CRM
                       for SMS dispatch updates and VIP repeat-collector drips.
                       No real payment was processed.
                     </p>
