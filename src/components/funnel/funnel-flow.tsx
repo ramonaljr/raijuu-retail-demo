@@ -26,6 +26,12 @@ import {
   type RetailLeadInput,
   type ScoredRetailLead,
 } from "@/lib/kaeva-data";
+import {
+  StepHeading,
+  StepPrompt,
+  focusFirstInvalid,
+  useStepGuide,
+} from "@/components/funnel/step-guide";
 import { NextSteps } from "@/components/crm/next-steps";
 import { CRM_LOOK } from "@/components/funnel/crm-dashboard";
 
@@ -41,6 +47,14 @@ const STEPS = [
   { id: 2, label: "Budget" },
   { id: 3, label: "Contact" },
 ] as const;
+
+/** What each step needs before the shopper can move on */
+const STEP_QUESTIONS: Record<string, string>[] = [
+  { style: "a style" },
+  { fabric: "a fabric" },
+  { budget: "a budget", fit: "a fit" },
+  { size: "your size" },
+];
 
 const SIZES: GarmentSize[] = ["XS", "S", "M", "L", "XL"];
 
@@ -78,6 +92,7 @@ export function FunnelFlow({
   const [mounted, setMounted] = useState(false);
   const reduced = mounted ? Boolean(prefersReduced) : true;
 
+  const guide = useStepGuide();
   const [step, setStep] = useState<number>(0);
   const [input, setInput] = useState<RetailLeadInput>(DEFAULT_INPUT);
   const [error, setError] = useState<string>("");
@@ -100,6 +115,7 @@ export function FunnelFlow({
       ...prev,
       ...SAMPLE_SHOPPER,
     }));
+    guide.pick("size");
     setError("");
   }
 
@@ -109,10 +125,13 @@ export function FunnelFlow({
       setError(
         "Please enter name, email, and phone, or tap Prefill sample shopper.",
       );
+      focusFirstInvalid(event.currentTarget);
       return;
     }
 
     setError("");
+    if (!guide.check(STEP_QUESTIONS[3])) return;
+
     const scored = scoreRetailLead(input);
     const edit =
       LOOKBOOK_EDITS.find((e) => e.id === scored.recommendedEditId) ??
@@ -171,6 +190,7 @@ export function FunnelFlow({
     setStep(0);
     setSelectedSlot("");
     setError("");
+    guide.reset();
   }
 
   if (result) {
@@ -226,7 +246,7 @@ export function FunnelFlow({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="inline-flex items-center gap-2 rounded-full bg-rust-soft px-3.5 py-1 text-xs font-semibold text-rust">
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                    {result.scored.tier} · Lead Score {result.scored.score}/100
+                    Your capsule match
                   </div>
                   <span className="text-xs text-muted-ink">
                     VIP Code:{" "}
@@ -236,16 +256,16 @@ export function FunnelFlow({
                   </span>
                 </div>
 
-                <h2 className="mt-4 font-medium tracking-[-0.035em] text-3xl leading-[1.08] text-noir sm:text-[40px]">
+                <StepHeading ready={guide.ready} className="mt-4 font-medium tracking-[-0.035em] text-3xl leading-[1.08] text-noir sm:text-[40px]">
                   Curated for{" "}
                   <span className="text-rust">
                     {result.input.name.split(" ")[0]}
                   </span>
                   .
-                </h2>
+                </StepHeading>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted-ink">
-                  {result.scored.routeAction}. Your card is now in the Retail
-                  CRM pipeline.
+                  We paired these pieces from your answers. You can also see your
+                  card in the Retail CRM tab.
                 </p>
 
                 {/* Metrics Row */}
@@ -306,7 +326,7 @@ export function FunnelFlow({
                       return (
                         <button
                           key={slot}
-                          type="button"
+                          type="button" aria-pressed={active}
                           onClick={() => handleBookSlot(slot)}
                           className={`rounded-xl border px-3 py-2.5 text-left text-[12px] transition-colors ${
                             active
@@ -322,8 +342,7 @@ export function FunnelFlow({
                   </div>
                   {selectedSlot ? (
                     <p className="mt-2 text-xs text-rust">
-                      Virtual fitting booked for {selectedSlot}. It shows in the
-                      CRM.
+                      Virtual fitting booked for {selectedSlot}.
                     </p>
                   ) : null}
                 </div>
@@ -377,7 +396,7 @@ export function FunnelFlow({
                 return (
                   <button
                     key={s.id}
-                    type="button"
+                    type="button" aria-current={isActive ? "step" : undefined}
                     onClick={() => idx <= step && setStep(idx)}
                     disabled={idx > step}
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] transition-colors ${
@@ -421,28 +440,26 @@ export function FunnelFlow({
                   <p className="text-[12px] text-rust">
                     01 · Silhouette Preference
                   </p>
-                  <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
+                  <StepHeading ready={guide.ready} className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
                     Which direction fits your{" "}
                     <span className="text-rust">daily</span> wardrobe?
-                  </h2>
+                  </StepHeading>
                   <p className="mt-2 text-sm text-muted-ink">
                     Select the capsule anchor you reach for most across the
                     season.
                   </p>
 
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                  <div role="group" aria-label="Style" className="mt-6 grid gap-3 sm:grid-cols-2">
                     {FUNNEL_STYLE_OPTIONS.map((option) => {
-                      const active = input.styleId === option.id;
+                      const active = guide.picked("style") && input.styleId === option.id;
                       return (
                         <button
                           key={option.id}
-                          type="button"
-                          onClick={() =>
-                            setInput((prev) => ({
-                              ...prev,
-                              styleId: option.id,
-                            }))
-                          }
+                          type="button" aria-pressed={active}
+                          onClick={() => {
+                            setInput((prev) => ({ ...prev, styleId: option.id }));
+                            guide.pick("style");
+                          }}
                           className={`group rounded-2xl border p-4 text-left transition-all ${
                             active
                               ? "border-rust bg-rust-soft shadow-[0_0_0_1px_rgba(185,74,34,0.4)]"
@@ -486,28 +503,26 @@ export function FunnelFlow({
                   <p className="text-[12px] text-rust">
                     02 · Fabrics &amp; Palette
                   </p>
-                  <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
+                  <StepHeading ready={guide.ready} className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
                     Which textures speak{" "}
                     <span className="text-rust">quietly</span> to you?
-                  </h2>
+                  </StepHeading>
                   <p className="mt-2 text-sm text-muted-ink">
                     Our European mills weave in small numbered runs by seasonal
                     tone.
                   </p>
 
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                  <div role="group" aria-label="Fabric" className="mt-6 grid gap-3 sm:grid-cols-2">
                     {FUNNEL_FABRIC_OPTIONS.map((option) => {
-                      const active = input.fabricId === option.id;
+                      const active = guide.picked("fabric") && input.fabricId === option.id;
                       return (
                         <button
                           key={option.id}
-                          type="button"
-                          onClick={() =>
-                            setInput((prev) => ({
-                              ...prev,
-                              fabricId: option.id,
-                            }))
-                          }
+                          type="button" aria-pressed={active}
+                          onClick={() => {
+                            setInput((prev) => ({ ...prev, fabricId: option.id }));
+                            guide.pick("fabric");
+                          }}
                           className={`rounded-2xl border p-4 text-left transition-all ${
                             active
                               ? "border-rust bg-rust-soft shadow-[0_0_0_1px_rgba(185,74,34,0.4)]"
@@ -549,30 +564,27 @@ export function FunnelFlow({
                   transition={{ duration: 0.24 }}
                 >
                   <p className="text-[12px] text-rust">
-                    03 · Wardrobe Budget Tier
+                    03 · Wardrobe Budget
                   </p>
-                  <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
+                  <StepHeading ready={guide.ready} className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
                     Plan your seasonal{" "}
                     <span className="text-rust">investment</span>.
-                  </h2>
+                  </StepHeading>
                   <p className="mt-2 text-sm text-muted-ink">
-                    Unlocks matching early-access codes and stylist assignment
-                    inside the CRM.
+                    This sets the pieces and the early-access code we suggest.
                   </p>
 
-                  <div className="mt-6 space-y-3">
+                  <div role="group" aria-label="Budget" className="mt-6 space-y-3">
                     {FUNNEL_BUDGET_OPTIONS.map((option) => {
-                      const active = input.budgetId === option.id;
+                      const active = guide.picked("budget") && input.budgetId === option.id;
                       return (
                         <button
                           key={option.id}
-                          type="button"
-                          onClick={() =>
-                            setInput((prev) => ({
-                              ...prev,
-                              budgetId: option.id,
-                            }))
-                          }
+                          type="button" aria-pressed={active}
+                          onClick={() => {
+                            setInput((prev) => ({ ...prev, budgetId: option.id }));
+                            guide.pick("budget");
+                          }}
                           className={`flex w-full items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all ${
                             active
                               ? "border-rust bg-rust-soft shadow-[0_0_0_1px_rgba(185,74,34,0.4)]"
@@ -608,16 +620,17 @@ export function FunnelFlow({
                     <p className="text-[12px] text-muted-ink">
                       Preferred Shoulder &amp; Drape
                     </p>
-                    <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
+                    <div role="group" aria-label="Shoulder and drape" className="mt-2.5 grid gap-2 sm:grid-cols-3">
                       {FUNNEL_FIT_OPTIONS.map((fit) => {
-                        const active = input.fitId === fit.id;
+                        const active = guide.picked("fit") && input.fitId === fit.id;
                         return (
                           <button
                             key={fit.id}
-                            type="button"
-                            onClick={() =>
-                              setInput((prev) => ({ ...prev, fitId: fit.id }))
-                            }
+                            type="button" aria-pressed={active}
+                            onClick={() => {
+                              setInput((prev) => ({ ...prev, fitId: fit.id }));
+                              guide.pick("fit");
+                            }}
                             className={`rounded-xl border px-3 py-2.5 text-left transition-colors ${
                               active
                                 ? "border-rust bg-rust-soft text-noir"
@@ -649,10 +662,10 @@ export function FunnelFlow({
                       <p className="text-[12px] text-rust">
                         04 · Contact &amp; Size
                       </p>
-                      <h2 className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
+                      <StepHeading ready={guide.ready} className="mt-2 font-medium tracking-[-0.035em] text-3xl leading-tight text-noir sm:text-4xl">
                         Where should we send your{" "}
                         <span className="text-rust">capsule</span>?
-                      </h2>
+                      </StepHeading>
                     </div>
 
                     <button
@@ -680,6 +693,8 @@ export function FunnelFlow({
                       </label>
                       <input
                         id="quiz-name"
+ aria-invalid={Boolean(error) && !input.name.trim()}
+ aria-describedby={Boolean(error) && !input.name.trim() ? "quiz-error" : undefined}
                         type="text"
                         value={input.name}
                         onChange={(e) =>
@@ -701,6 +716,8 @@ export function FunnelFlow({
                       </label>
                       <input
                         id="quiz-phone"
+ aria-invalid={Boolean(error) && !input.phone.trim()}
+ aria-describedby={Boolean(error) && !input.phone.trim() ? "quiz-error" : undefined}
                         type="tel"
                         value={input.phone}
                         onChange={(e) =>
@@ -722,6 +739,8 @@ export function FunnelFlow({
                       </label>
                       <input
                         id="quiz-email"
+ aria-invalid={Boolean(error) && !input.email.trim()}
+ aria-describedby={Boolean(error) && !input.email.trim() ? "quiz-error" : undefined}
                         type="email"
                         value={input.email}
                         onChange={(e) =>
@@ -738,16 +757,17 @@ export function FunnelFlow({
                       <span className="mb-2 block text-[12px] text-muted-ink">
                         Usual Garment Size
                       </span>
-                      <div className="flex flex-wrap gap-2">
+                      <div role="group" aria-label="Usual garment size" className="flex flex-wrap gap-2">
                         {SIZES.map((sz) => {
-                          const active = input.size === sz;
+                          const active = guide.picked("size") && input.size === sz;
                           return (
                             <button
                               key={sz}
-                              type="button"
-                              onClick={() =>
-                                setInput((prev) => ({ ...prev, size: sz }))
-                              }
+                              type="button" aria-pressed={active}
+                              onClick={() => {
+                                setInput((prev) => ({ ...prev, size: sz }));
+                                guide.pick("size");
+                              }}
                               className={`min-w-[52px] rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                                 active
                                   ? "border-rust bg-rust text-linen"
@@ -764,6 +784,7 @@ export function FunnelFlow({
 
                   {error ? (
                     <p
+                      id="quiz-error"
                       role="alert"
                       className="mt-4 rounded-xl border border-rust/50 bg-rust-soft px-3.5 py-2.5 text-xs text-rust"
                     >
@@ -773,6 +794,8 @@ export function FunnelFlow({
                 </motion.div>
               ) : null}
             </AnimatePresence>
+
+            <StepPrompt className="mt-5 text-rust">{guide.prompt}</StepPrompt>
 
             {/* Footer Navigation */}
             <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-5">
@@ -789,9 +812,10 @@ export function FunnelFlow({
               {step < STEPS.length - 1 ? (
                 <button
                   type="button"
-                  onClick={() =>
-                    setStep((s) => Math.min(STEPS.length - 1, s + 1))
-                  }
+                  onClick={() => {
+                    if (guide.check(STEP_QUESTIONS[step]))
+                      setStep((s) => Math.min(STEPS.length - 1, s + 1));
+                  }}
                   className="inline-flex items-center gap-2.5 rounded-full bg-noir px-6 py-2.5 text-sm font-semibold text-linen transition-colors hover:bg-noir-elevated"
                 >
                   Continue
@@ -818,72 +842,47 @@ export function FunnelFlow({
       <aside className="lg:col-span-4">
         <div className="sticky top-24 space-y-4">
           <div className="rounded-[24px] border border-line bg-pure p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-[12px] text-rust">Your match</span>
-              <span className="rounded-full bg-rust-soft px-2.5 py-0.5 text-[12px] font-semibold text-rust">
-                {liveScore.tier}
-              </span>
-            </div>
+            <p className="text-[12px] text-rust">Your match so far</p>
 
-            <div className="mt-4 flex items-end justify-between">
-              <div>
-                <p className="text-[12px] text-muted-ink">
-                  Predicted VIP Score
-                </p>
-                <p className="mt-1 font-medium tracking-[-0.035em] text-5xl leading-none text-noir tabular-nums">
-                  {liveScore.score}
-                  <span className="ml-1 text-sm text-muted-ink">/100</span>
-                </p>
-              </div>
-              <div className="text-right">
-                <p className="text-[12px] text-muted-ink">Bag value</p>
-                <p className="mt-1 text-lg font-semibold tabular-nums text-rust">
-                  {formatUsd(liveScore.estimatedAovUsd)}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-rust to-rust-light transition-all duration-300"
-                style={{ width: `${liveScore.score}%` }}
-              />
+            <div className="mt-4">
+              <p className="text-[12px] text-muted-ink">Bag value</p>
+              <p className="mt-1 text-2xl font-semibold tabular-nums text-noir">
+                {guide.picked("budget")
+                  ? formatUsd(liveScore.estimatedAovUsd)
+                  : "Set in step 3"}
+              </p>
             </div>
 
             <div className="mt-5 border-t border-line pt-4">
-              <p className="text-[12px] text-muted-ink">
-                Matched Capsule Preview
-              </p>
-              <ul className="mt-2.5 space-y-1.5">
-                {liveScore.recommendedPieces.map((piece) => (
-                  <li
-                    key={piece}
-                    className="flex items-center gap-2 text-xs text-noir"
-                  >
-                    <span
-                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-rust-light"
-                      aria-hidden="true"
-                    />
-                    {piece}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-4 rounded-xl border border-line bg-canvas p-3">
-              <p className="text-[12px] text-muted-ink">Auto-Route Action</p>
-              <p className="mt-1 text-xs leading-relaxed text-noir">
-                {liveScore.routeAction}
-              </p>
+              <p className="text-[12px] text-muted-ink">Suggested pieces</p>
+              {guide.picked("style", "fabric") ? (
+                <ul className="mt-2.5 space-y-1.5">
+                  {liveScore.recommendedPieces.map((piece) => (
+                    <li
+                      key={piece}
+                      className="flex items-center gap-2 text-xs text-noir"
+                    >
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-rust-light"
+                        aria-hidden="true"
+                      />
+                      {piece}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-xs leading-relaxed text-noir">
+                  Choose a style and a fabric to see your pieces.
+                </p>
+              )}
             </div>
           </div>
 
           <div className="rounded-[24px] border border-line bg-canvas p-5 text-xs leading-relaxed text-muted-ink">
             <p className="text-[12px] text-noir">Why ask these questions</p>
             <p className="mt-2">
-              Every answer enriches the contact record so abandoned-cart SMS
-              messages reference the shopper&apos;s exact size, wool vs. linen
-              preference, and reserved early-access code.
+              Your answers decide the pieces, the size and the early-access code
+              we send you.
             </p>
           </div>
         </div>
