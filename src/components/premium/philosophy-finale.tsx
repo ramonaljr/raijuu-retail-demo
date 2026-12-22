@@ -4,7 +4,8 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { CheckCircle2, Sparkles } from "lucide-react";
-import { KAEVA_STANDARDS, MEDIA, type CollectionSlug } from "@/lib/kaeva-data";
+import { MEDIA, type CollectionSlug } from "@/lib/kaeva-data";
+import { StandardsStack } from "@/components/premium/standards-stack";
 import {
   EyebrowPill,
   RustDotBadge,
@@ -218,39 +219,14 @@ export function PhilosophyFinale({ onSelectCollection }: PhilosophyFinaleProps) 
         className="scroll-mt-16 bg-pure py-16 sm:py-24 lg:py-28"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <EyebrowPill tone="soft">The Kaeva Standard</EyebrowPill>
           <h2
             id="standards-heading"
-            className="mt-4 text-[clamp(2.1rem,3.8vw,3.15rem)] font-medium leading-[1.06] tracking-[-0.035em] text-noir"
+            className="max-w-3xl text-[clamp(2.3rem,5vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.035em] text-noir"
           >
             Made With Intention, Start to Finish.
           </h2>
 
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {KAEVA_STANDARDS.map((item) => (
-              <article
-                key={item.id}
-                className="flex min-h-[210px] flex-col justify-between rounded-[20px] border border-line bg-pure p-6 transition-colors duration-300 hover:border-line-strong sm:min-h-[228px] sm:p-7"
-              >
-                <span className="inline-flex items-center gap-2 font-mono text-[12px] font-medium tracking-[0.14em] text-muted-ink">
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-cognac"
-                  />
-                  {item.number}
-                </span>
-
-                <div className="mt-10">
-                  <h3 className="text-[17px] font-medium leading-snug tracking-[-0.02em] text-noir sm:text-[18px]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted-ink sm:text-[13px]">
-                    {item.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <StandardsStack />
         </div>
       </section>
 
