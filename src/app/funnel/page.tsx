@@ -10,7 +10,7 @@ export default function FunnelPage() {
   return (
     <div className="kaeva-grid-dark min-h-screen bg-noir text-linen">
       {/* Cohesive DRAÉVA Espresso Noir Header */}
-      <header className="sticky top-0 z-40 border-b border-linen/12 bg-noir/92 backdrop-blur-md">
+      <header data-funnel-chrome className="sticky top-0 z-40 border-b border-linen/12 bg-noir/92 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
           <div className="flex items-center gap-4">
             <Link
@@ -65,7 +65,9 @@ export default function FunnelPage() {
         </Suspense>
       </main>
 
-      <SiteFooter tone="dark" />
+      <div data-funnel-chrome>
+        <SiteFooter tone="dark" />
+      </div>
     </div>
   );
 }

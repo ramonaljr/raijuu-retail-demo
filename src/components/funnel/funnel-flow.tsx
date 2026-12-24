@@ -34,10 +34,36 @@ import {
 } from "@/components/funnel/step-guide";
 import { NextSteps } from "@/components/crm/next-steps";
 import { CRM_LOOK } from "@/components/funnel/crm-dashboard";
+import {
+  HoneypotField,
+  clearFunnelDraft,
+  fetchLiveBusyEvents,
+  generateUpcomingSlots,
+  isHoneypotTripped,
+  loadFunnelDraft,
+  readBusyEvents,
+  saveFunnelDraft,
+  useFunnelCurrency,
+  type SlotOption,
+} from "@/components/crm/funnel";
+
+const DRAFT_KEY = `${CRM_LOOK.storageKey}:funnel-draft`;
+
+interface RetailDraft {
+  step: number;
+  input: RetailLeadInput;
+}
+
+interface BookedSlotPayload {
+  label: string;
+  start: string;
+  end: string;
+  resource?: string;
+}
 
 interface FunnelFlowProps {
   onLeadCreated: (lead: CrmLead) => void;
-  onSlotBooked: (leadId: string, slot: string) => void;
+  onSlotBooked: (leadId: string, slot: string | BookedSlotPayload) => void;
   onInspectInCrm: (leadId: string) => void;
 }
 
@@ -91,10 +117,14 @@ export function FunnelFlow({
   const prefersReduced = useReducedMotion();
   const [mounted, setMounted] = useState(false);
   const reduced = mounted ? Boolean(prefersReduced) : true;
+  const { formatMoney } = useFunnelCurrency(CRM_LOOK.storageKey);
 
   const guide = useStepGuide();
   const [step, setStep] = useState<number>(0);
   const [input, setInput] = useState<RetailLeadInput>(DEFAULT_INPUT);
+  const [honeypot, setHoneypot] = useState("");
+  const [draftRestored, setDraftRestored] = useState(false);
+  const [draftChecked, setDraftChecked] = useState(false);
   const [error, setError] = useState<string>("");
   const [result, setResult] = useState<{
     leadId: string;
@@ -102,10 +132,53 @@ export function FunnelFlow({
     scored: ScoredRetailLead;
   } | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<string>("");
+  const [selectedSlotObj, setSelectedSlotObj] = useState<SlotOption | null>(null);
+  const [dynamicSlots, setDynamicSlots] = useState<SlotOption[]>([]);
 
   useEffect(() => {
     setMounted(true);
+    const saved = loadFunnelDraft<RetailDraft>(DRAFT_KEY);
+    if (saved && saved.input) {
+      setInput({ ...DEFAULT_INPUT, ...saved.input });
+      if (typeof saved.step === "number" && saved.step >= 0 && saved.step < STEPS.length) {
+        setStep(saved.step);
+      }
+      setDraftRestored(true);
+    }
+    setDraftChecked(true);
   }, []);
+
+  useEffect(() => {
+    if (!draftChecked || result) return;
+    if (step > 0 || input.name || input.email || input.phone) {
+      saveFunnelDraft<RetailDraft>(DRAFT_KEY, { step, input });
+    }
+  }, [draftChecked, result, step, input]);
+
+  useEffect(() => {
+    if (!mounted) return;
+    let active = true;
+    const localBusy = readBusyEvents(CRM_LOOK.storageKey);
+    const build = (events: typeof localBusy) => {
+      const groups = generateUpcomingSlots({
+        days: 2,
+        includeWeekends: false,
+        times: ["10:30 AM", "1:00 PM", "3:30 PM"],
+        durationMinutes: 20,
+        busyEvents: events,
+      });
+      if (active) {
+        setDynamicSlots(groups.flatMap((g) => g.slots).slice(0, 4));
+      }
+    };
+    build(localBusy);
+    void fetchLiveBusyEvents(CRM_LOOK.basePath).then((live) => {
+      if (live.length > 0) build([...localBusy, ...live]);
+    });
+    return () => {
+      active = false;
+    };
+  }, [mounted]);
 
   const liveScore = useMemo(() => scoreRetailLead(input), [input]);
   const progressPct = result ? 100 : ((step + 1) / STEPS.length) * 100;
@@ -137,6 +210,14 @@ export function FunnelFlow({
       LOOKBOOK_EDITS.find((e) => e.id === scored.recommendedEditId) ??
       LOOKBOOK_EDITS[0];
     const leadId = `live-${Date.now()}`;
+
+    if (isHoneypotTripped(honeypot)) {
+      clearFunnelDraft(DRAFT_KEY);
+      setResult({ leadId, input: { ...input }, scored });
+      setSelectedSlot("");
+      return;
+    }
+
     const timeLabel = currentTimeLabel();
     const smsText = buildSmsPreview(input, scored);
 
@@ -172,23 +253,38 @@ export function FunnelFlow({
       ],
     };
 
+    clearFunnelDraft(DRAFT_KEY);
+    setDraftRestored(false);
     onLeadCreated(newLead);
     setResult({ leadId, input: { ...input }, scored });
     setSelectedSlot("");
+    setSelectedSlotObj(null);
   }
 
-  function handleBookSlot(slot: string) {
-    setSelectedSlot(slot);
+  function handleBookSlot(slot: string | SlotOption) {
+    const label = typeof slot === "string" ? slot : slot.label;
+    setSelectedSlot(label);
+    setSelectedSlotObj(typeof slot === "string" ? null : slot);
     if (!result) return;
-    const updatedInput = { ...result.input, slot };
+    const updatedInput = { ...result.input, slot: label };
     setResult({ ...result, input: updatedInput });
-    onSlotBooked(result.leadId, slot);
+    onSlotBooked(
+      result.leadId,
+      typeof slot === "string"
+        ? label
+        : { label: slot.label, start: slot.start, end: slot.end, resource: slot.resource },
+    );
   }
 
   function handleRestart() {
+    clearFunnelDraft(DRAFT_KEY);
+    setDraftRestored(false);
+    setHoneypot("");
+    setInput(DEFAULT_INPUT);
     setResult(null);
     setStep(0);
     setSelectedSlot("");
+    setSelectedSlotObj(null);
     setError("");
     guide.reset();
   }
@@ -273,7 +369,7 @@ export function FunnelFlow({
                   <div className="rounded-2xl border border-line bg-canvas p-3.5">
                     <p className="text-[12px] text-muted-ink">Bag value</p>
                     <p className="mt-1 text-lg font-semibold tabular-nums text-noir">
-                      {formatUsd(result.scored.estimatedAovUsd)}
+                      {formatMoney(result.scored.estimatedAovUsd)}
                     </p>
                   </div>
                   <div className="rounded-2xl border border-line bg-canvas p-3.5">
@@ -285,7 +381,7 @@ export function FunnelFlow({
                   <div className="rounded-2xl border border-line bg-canvas p-3.5">
                     <p className="text-[12px] text-muted-ink">Edit Total</p>
                     <p className="mt-1 text-lg font-semibold tabular-nums text-rust">
-                      {formatUsd(matchedEdit.totalUsd)}
+                      {formatMoney(matchedEdit.totalUsd)}
                     </p>
                   </div>
                 </div>
@@ -321,24 +417,51 @@ export function FunnelFlow({
                     Optional: Reserve a 20-min 1:1 Virtual Styling Fitting
                   </div>
                   <div className="mt-2.5 grid grid-cols-2 gap-2">
-                    {FUNNEL_TIME_SLOTS.map((slot) => {
-                      const active = selectedSlot === slot;
-                      return (
-                        <button
-                          key={slot}
-                          type="button" aria-pressed={active}
-                          onClick={() => handleBookSlot(slot)}
-                          className={`rounded-xl border px-3 py-2.5 text-left text-[12px] transition-colors ${
-                            active
-                              ? "border-rust bg-rust text-linen font-semibold"
-                              : "border-line bg-canvas text-noir hover:border-rust-light/60 hover:text-noir"
-                          }`}
-                        >
-                          {active ? "✓ Held: " : ""}
-                          {slot}
-                        </button>
-                      );
-                    })}
+                    {dynamicSlots.length > 0
+                      ? dynamicSlots.map((slot) => {
+                          const active = selectedSlot === slot.label;
+                          return (
+                            <button
+                              key={slot.id}
+                              type="button"
+                              aria-pressed={active}
+                              disabled={slot.busy}
+                              onClick={() => handleBookSlot(slot)}
+                              className={`rounded-xl border px-3 py-2.5 text-left text-[12px] transition-colors ${
+                                slot.busy
+                                  ? "cursor-not-allowed border-line/60 bg-sand/50 text-muted-ink line-through opacity-60"
+                                  : active
+                                    ? "border-rust bg-rust text-linen font-semibold"
+                                    : "border-line bg-canvas text-noir hover:border-rust-light/60 hover:text-noir"
+                              }`}
+                            >
+                              {slot.busy
+                                ? `Booked: ${slot.label}`
+                                : active
+                                  ? `✓ Held: ${slot.label}`
+                                  : slot.label}
+                            </button>
+                          );
+                        })
+                      : FUNNEL_TIME_SLOTS.map((slot) => {
+                          const active = selectedSlot === slot;
+                          return (
+                            <button
+                              key={slot}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => handleBookSlot(slot)}
+                              className={`rounded-xl border px-3 py-2.5 text-left text-[12px] transition-colors ${
+                                active
+                                  ? "border-rust bg-rust text-linen font-semibold"
+                                  : "border-line bg-canvas text-noir hover:border-rust-light/60 hover:text-noir"
+                              }`}
+                            >
+                              {active ? "✓ Held: " : ""}
+                              {slot}
+                            </button>
+                          );
+                        })}
                   </div>
                   {selectedSlot ? (
                     <p className="mt-2 text-xs text-rust">
@@ -375,8 +498,36 @@ export function FunnelFlow({
 
         <NextSteps
           {...CRM_LOOK}
+          basePath={CRM_LOOK.basePath}
           name={result.input.name.split(" ")[0]}
           message={smsPreview}
+          recipientEmail={result.input.email}
+          recipientPhone={result.input.phone}
+          calendarInvite={
+            selectedSlotObj
+              ? {
+                  title: `Kaeva 1:1 Virtual Styling — ${result.input.name}`,
+                  start: selectedSlotObj.start,
+                  end: selectedSlotObj.end,
+                  description: `VIP Code: ${result.scored.vipCode}\nMatched Edit: ${matchedEdit.title} (${matchedEdit.pieces.join(", ")})`,
+                  location: "Kaeva Virtual Atelier",
+                  attendeeName: result.input.name,
+                  attendeeEmail: result.input.email,
+                }
+              : null
+          }
+          receipt={{
+            title: "Kaeva Capsule Match",
+            referenceId: result.scored.vipCode,
+            summaryLines: [
+              { label: "Shopper", value: result.input.name },
+              { label: "Matched Edit", value: matchedEdit.title },
+              { label: "Size", value: result.input.size },
+              { label: "Estimated Bag", value: formatMoney(result.scored.estimatedAovUsd) },
+              ...(selectedSlot ? [{ label: "Virtual Fitting", value: selectedSlot }] : []),
+            ],
+            footer: "Pieces held for 24 hours at Kaeva Atelier.",
+          }}
         />
       </div>
     );
@@ -428,6 +579,19 @@ export function FunnelFlow({
           </div>
 
           <form onSubmit={handleSubmit} className="mt-7">
+            <HoneypotField value={honeypot} onChange={setHoneypot} />
+            {draftRestored ? (
+              <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-line bg-canvas px-3.5 py-2 text-xs text-muted-ink">
+                <span>Draft restored</span>
+                <button
+                  type="button"
+                  onClick={handleRestart}
+                  className="font-semibold text-rust underline underline-offset-4 hover:text-rust-hover"
+                >
+                  Start over
+                </button>
+              </div>
+            ) : null}
             <AnimatePresence mode="wait">
               {step === 0 ? (
                 <motion.div
@@ -848,7 +1012,7 @@ export function FunnelFlow({
               <p className="text-[12px] text-muted-ink">Bag value</p>
               <p className="mt-1 text-2xl font-semibold tabular-nums text-noir">
                 {guide.picked("budget")
-                  ? formatUsd(liveScore.estimatedAovUsd)
+                  ? formatMoney(liveScore.estimatedAovUsd)
                   : "Set in step 3"}
               </p>
             </div>

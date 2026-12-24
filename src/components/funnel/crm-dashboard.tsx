@@ -603,6 +603,49 @@ const CONFIG: CrmConfig<CrmLead> = {
       time: m.time,
     })),
   }),
+  onFunnelLead: (lead, deal) => {
+    const ext = lead as CrmLead & {
+      bookedSlotStart?: string;
+      bookedSlotEnd?: string;
+      bookedResource?: string;
+    };
+    const slotStart = ext.bookedSlotStart || `${day(1)}T11:00:00.000Z`;
+    const slotEnd = ext.bookedSlotEnd || `${day(1)}T11:20:00.000Z`;
+    const hasSlot = Boolean(lead.fittingSlot || ext.bookedSlotStart);
+    return {
+      values: {
+        ...(deal.values ?? {}),
+        size: lead.size,
+      },
+      ...(hasSlot
+        ? {
+            event: {
+              id: `evt-${lead.id}`,
+              title: `${lead.name} — 1:1 Virtual Styling Fitting`,
+              start: slotStart,
+              end: slotEnd,
+              dealId: lead.id,
+              resource: ext.bookedResource || lead.assignedStylist,
+              status: "confirmed" as const,
+              notes: `${lead.itemsSummary}${lead.fittingSlot ? ` · ${lead.fittingSlot}` : ""}`,
+            },
+          }
+        : {}),
+      records: [
+        {
+          id: `ord-${lead.id}`,
+          object: "orders",
+          values: {
+            name: `HOLD-${lead.id.replace(/[^a-zA-Z0-9]/g, "").slice(-6).toUpperCase()}`,
+            status: "Packing",
+            items: lead.itemsSummary,
+            total: lead.cartValueUsd,
+            date: day(0),
+          },
+        },
+      ],
+    };
+  },
   sample: (n, id) => ({
     ...CRM_SIMULATED_LEADS[n % CRM_SIMULATED_LEADS.length],
     id,
@@ -625,4 +668,9 @@ export function CrmDashboard(props: CrmProps<CrmLead>) {
 }
 
 /** Shared with the form, so both sides show the same steps and colours */
-export const CRM_LOOK = { steps: CONFIG.steps, theme: CONFIG.theme };
+export const CRM_LOOK = {
+  steps: CONFIG.steps,
+  theme: CONFIG.theme,
+  storageKey: "crm:Kaeva",
+  basePath: CONFIG.basePath,
+};
