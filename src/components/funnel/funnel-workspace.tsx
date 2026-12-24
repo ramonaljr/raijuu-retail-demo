@@ -12,6 +12,7 @@ import { LayoutDashboard, Sparkles } from "lucide-react";
 import { CRM_INITIAL_LEADS, type CrmLead } from "@/lib/kaeva-data";
 import { FunnelFlow } from "@/components/funnel/funnel-flow";
 import { CrmDashboard } from "@/components/funnel/crm-dashboard";
+import { ingestLiveLead } from "@/components/crm/adapters";
 
 type WorkspaceView = "funnel" | "crm";
 
@@ -43,6 +44,24 @@ export function FunnelWorkspace() {
     setLeads((prev) => [lead, ...prev]);
     setFocusedLeadId(lead.id);
     setNewBadgeCount((n) => n + 1);
+    void ingestLiveLead(
+      {
+        id: lead.id,
+        name: lead.name,
+        email: lead.email,
+        phone: lead.phone,
+        title: lead.itemsSummary,
+        value: lead.cartValueUsd,
+        score: lead.score,
+        stage: lead.stage,
+        owner: lead.assignedStylist,
+        source: lead.source,
+        age: lead.lastTouch,
+        ...(lead.fittingSlot ? { slot: lead.fittingSlot } : {}),
+        live: true,
+      },
+      "/retail-demo",
+    );
   }
 
   function handleSlotBooked(leadId: string, slot: string) {
