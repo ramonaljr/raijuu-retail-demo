@@ -19,7 +19,6 @@ import {
   FUNNEL_TIME_SLOTS,
   LOOKBOOK_EDITS,
   buildSmsPreview,
-  formatUsd,
   scoreRetailLead,
   type CrmLead,
   type GarmentSize,
