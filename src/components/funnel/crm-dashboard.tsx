@@ -584,6 +584,9 @@ const CONFIG: CrmConfig<CrmLead> = {
     age: lead.lastTouch,
     slot: lead.fittingSlot,
     live: lead.isLiveSubmission,
+    ...((lead as CrmLead & { tags?: string[] }).tags?.length
+      ? { tags: [...(lead as CrmLead & { tags?: string[] }).tags!] }
+      : {}),
     // The form never asks for a city, so its leads carry a label there instead
     values: {
       size: lead.size,
